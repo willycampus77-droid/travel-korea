@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>여행한국어 · K-Drama Travel Korean</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE8;
+    --text: #1F1E1C;
+    --text-muted: #6E6A63;
+    --border: #E8E1D5;
+    --accent: #E85D4A;
+    --accent-soft: #FDECE9;
+    --blue: #2F5CE0;
+    --blue-soft: #EAF0FE;
+    --gold: #D98A1A;
+    --gold-soft: #FEF5E6;
+    --shadow: 0 8px 24px rgba(31, 30, 28, 0.06);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --surface: #22201D;
+      --surface-soft: #2C2925;
+      --text: #F5F2EC;
+      --text-muted: #A9A296;
+      --border: #36322D;
+      --accent: #FF7563;
+      --accent-soft: #3A221E;
+      --blue: #6B92FF;
+      --blue-soft: #1E2842;
+      --gold: #F4B14A;
+      --gold-soft: #362A16;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Jua', sans-serif;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .lang-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    row-gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 420px) {
+    .lang-pills { justify-content: flex-start; }
+  }
+
+  .lang-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* Search */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  .fav-filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .fav-filter-btn.active {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Category strip */
+  .cat-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cat-nav-btn {
+    flex-shrink: 0;
+    width: 30px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    transition: opacity 0.15s ease, background 0.15s ease;
+    user-select: none;
+  }
+
+  .cat-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .cat-strip {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .cat-strip::-webkit-scrollbar { display: none; }
+
+  .cat-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 8px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .cat-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(232, 93, 74, 0.28);
+  }
+
+  .cat-btn .tag-new {
+    font-size: 10px;
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .cat-btn:not(.active) .tag-new {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Main stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 760px) {
+    .stage {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .scene-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .scene-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+
+  .scene-img-wrap.portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .scene-img-wrap.portrait .bubble-overlay {
+    inset: auto 8px 8px 8px;
+    gap: 5px;
+  }
+
+  .scene-img-wrap.portrait .bubble-overlay.pos-top {
+    inset: 8px 8px auto 8px;
+  }
+
+  .scene-img-wrap.portrait .speech-pill {
+    padding: 6px 10px;
+  }
+
+  .scene-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform-origin: center center;
+    animation: sceneKenBurns 14s ease-in-out infinite alternate;
+    transition: filter 0.3s ease;
+  }
+
+  .scene-img-wrap.playing img {
+    animation: sceneKenBurnsActive 4.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes sceneKenBurns {
+    0% { transform: scale(1) translate3d(0, 0, 0); }
+    50% { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
+    100% { transform: scale(1.04) translate3d(1.5%, 1%, 0); }
+  }
+
+  @keyframes sceneKenBurnsActive {
+    0% { transform: scale(1.03) translate3d(-1%, 0, 0); }
+    100% { transform: scale(1.09) translate3d(1%, -1.2%, 0); }
+  }
+
+  @keyframes pillPop {
+    0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+    65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes pillSpeak {
+    0%, 100% { transform: scale(1.03) translateY(0); }
+    50% { transform: scale(1.055) translateY(-3px); }
+  }
+
+  @keyframes eqBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 13px; }
+  }
+
+  .bubble-overlay {
+    position: absolute;
+    inset: auto 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: auto;
+  }
+
+  .bubble-overlay.pos-top {
+    inset: 10px 10px auto 10px;
+  }
+
+  .speech-pill {
+    max-width: 88%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    animation: pillPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .pill-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pill-tr {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.25;
+    opacity: 0.78;
+  }
+
+  .speech-pill:active {
+    transform: scale(0.96);
+  }
+
+  .speech-pill.pos-left {
+    align-self: flex-start !important;
+    border-bottom-left-radius: 4px !important;
+    border-bottom-right-radius: 14px !important;
+  }
+  .speech-pill.pos-right {
+    align-self: flex-end !important;
+    border-bottom-right-radius: 4px !important;
+    border-bottom-left-radius: 14px !important;
+  }
+
+  .speech-pill.q {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1F1E1C;
+    border-bottom-left-radius: 4px;
+  }
+
+  .speech-pill.a {
+    align-self: flex-end;
+    background: rgba(47, 92, 224, 0.93);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+    animation-delay: 0.08s;
+  }
+
+  .speech-pill.speaking {
+    box-shadow: 0 0 0 3px var(--accent), 0 6px 18px rgba(0,0,0,0.22);
+    animation: pillSpeak 0.75s ease-in-out infinite;
+  }
+
+  .eq-bars {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .speech-pill.speaking .eq-bars {
+    display: inline-flex;
+  }
+
+  .eq-bars span {
+    width: 3px;
+    height: 5px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: eqBounce 0.55s ease-in-out infinite;
+  }
+
+  .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+
+  .scene-caption {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Dialogue card */
+  .dialogue-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .dialogue-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .cat-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .star-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .star-btn.saved {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .meaning-en {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .ko-main {
+    font-family: 'Jua', sans-serif;
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .phonetic-box {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+
+  .phonetic-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .phonetic-row:last-child { margin-bottom: 0; }
+
+  .phonetic-label {
+    color: var(--text-muted);
+    min-width: 82px;
+    font-weight: 600;
+  }
+
+  .phonetic-val {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .reply-box {
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .reply-who {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  .reply-tr {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+
+  .reply-ko {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .reply-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .drama-tip {
+    background: var(--gold-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .drama-tip strong {
+    color: var(--gold);
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .play-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .play-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .play-btn.secondary {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+
+  /* Phrase list */
+  .list-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .list-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 760px) {
+    .phrase-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .phrase-item {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .phrase-item.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .phrase-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phrase-ko {
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+
+  .phrase-tr {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">K-DRAMA EDITION</span>
+      <h1>여행한국어 · Travel Korean</h1>
+    </div>
+    <div class="lang-pills" id="langPills">
+      <button class="lang-btn active" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+    </div>
+  </header>
+
+  <div class="search-row">
+    <input class="search-input" id="searchInput" type="search" placeholder="Search phrase (e.g. 괜찮아, 아니, Myeongdong, coffee)...">
+    <button class="fav-filter-btn" id="favFilterBtn">⭐ <span id="favCount">0</span></button>
+  </div>
+
+  <div class="cat-bar-wrap">
+    <button class="cat-nav-btn" id="catPrevBtn" type="button" aria-label="Scroll categories left">‹</button>
+    <div class="cat-strip" id="catStrip"></div>
+    <button class="cat-nav-btn" id="catNextBtn" type="button" aria-label="Scroll categories right">›</button>
+  </div>
+
+  <main class="stage">
+    <section class="scene-card">
+      <div class="scene-img-wrap">
+        <img id="sceneImg" src="images/scene-drama.jpg" alt="Scene illustration">
+        <div class="bubble-overlay">
+          <div class="speech-pill q" id="overlayQ"></div>
+          <div class="speech-pill a" id="overlayA"></div>
+        </div>
+      </div>
+      <div class="scene-caption">
+        <span id="sceneSpeakers"></span>
+        <span id="ttsBadge">🔊 Tap Play to listen</span>
+      </div>
+    </section>
+
+    <section class="dialogue-card" id="dialogueCard">
+      <div class="dialogue-head">
+        <span class="cat-pill" id="cardCat"></span>
+        <button class="star-btn" id="starBtn">☆ Save</button>
+      </div>
+      <div class="meaning-en" id="cardMeaning"></div>
+      <div class="ko-main" id="cardKo"></div>
+
+      <div class="phonetic-box">
+        <div class="phonetic-row">
+          <span class="phonetic-label">Pronunciation</span>
+          <span class="phonetic-val" id="cardPron"></span>
+        </div>
+        <div class="phonetic-row">
+          <span class="phonetic-label">Romanization</span>
+          <span class="phonetic-val" id="cardRom"></span>
+        </div>
+      </div>
+
+      <div class="reply-box">
+        <div class="reply-who" id="replyWho"></div>
+        <div class="reply-tr" id="replyTr"></div>
+        <div class="reply-ko" id="replyKo"></div>
+        <div class="reply-sub" id="replySub"></div>
+      </div>
+
+      <div class="drama-tip" id="dramaTip"></div>
+
+      <div class="controls">
+        <button class="play-btn primary" id="btnPlayAll">▶ Play Dialogue</button>
+        <button class="play-btn secondary" id="btnPlayLine">🗣 My Line</button>
+        <button class="play-btn secondary" id="btnPlaySlow">🐢 Slow</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="list-section">
+    <div class="list-title">
+      <span id="listTitle">Phrases in this scene</span>
+      <span id="listCount"></span>
+    </div>
+    <div class="phrase-grid" id="phraseGrid"></div>
+  </section>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    id: 'drama',
+    name: { en: '🎬 K-Drama Vibes', ja: '🎬 Kドラマ表現', zh: '🎬 韩剧高频词', es: '🎬 K-Drama Vibes', fr: "🎬 Expressions K-drama" },
+    isNew: true,
+    image: 'images/scene-drama.jpg',
+    speakerQ: 'Sophie (France)',
+    speakerA: '민준 (Seoul)',
+    phrases: [
+      {
+        id: 'drama_1',
+        speakerQ: 'Sophie (France)',
+        image: 'images/scene-drama.jpg',
+        speakerA: '민준 (Seoul)',
+        ko: '괜찮아요~ 진짜 괜찮아요!',
+        pron: '[괜차나요 진짜 괜차나요]',
+        rom: 'Gwaenchanayo~ jinjja gwaenchanayo!',
+        tr: {
+          en: "It's okay~ I'm really fine! (Warm & reassuring)",
+          ja: '大丈夫ですよ〜 本当に大丈夫です！',
+          zh: '没关系~ 真的没关系！',
+          es: '¡Está bien~ de verdad estoy bien!',
+          fr: "C'est bon~ vraiment, ça va ! (Chaleureux et rassurant)"
+        },
+        replyKo: '에이, 뭐가 괜찮아요. 제가 살게요!',
+        replyRom: '[에이, 뭐가 괜차나요. 제가 살께요!]',
+        replyTr: {
+          en: "Hey, no way it's fine. It's on me!",
+          ja: 'いやいや、何が大丈夫ですか。私がおごりますよ！',
+          zh: '哎呀，怎么能算了呢。我来请客！',
+          es: '¡Qué va! Yo invito esta vez.',
+          fr: "Mais non, arrête. C'est moi qui invite !"
+        },
+        tip: '드라마에서 누군가 미안해하거나 커피를 쏟았을 때 손을 저으며 부드럽게 길게 "~요~"를 빼며 말하면 아주 자연스러워요!',
+        tipFr: "Dans les dramas, quand quelqu'un s'excuse ou renverse un café, un petit geste de la main et un « ~요~ » allongé, dit tout doucement, rendent la phrase très naturelle !"
+      },
+      {
+        id: 'drama_2',
+        speakerQ: 'Mia (Canada)',
+        image: 'images/scene-drama-2.jpg',
+        speakerA: '도윤 (Seoul)',
+        ko: '아니~ 그게 아니라요…',
+        pron: '[아니~ 그게 아니라요]',
+        rom: 'Ani~ geuge anirayo…',
+        tr: {
+          en: "No, wait~ that's not what I meant…",
+          ja: 'いや〜 そうじゃなくて…',
+          zh: '不是~ 我的意思是…',
+          es: 'No, espera~ no es eso…',
+          fr: "Non~ attends, ce n'est pas ce que je voulais dire…"
+        },
+        replyKo: '아~ 그렇구나! 오해할 뻔했네요!',
+        replyRom: '[아~ 그러쿠나! 오해할 뻔핸네요]',
+        replyTr: {
+          en: 'Oh~ I see! Almost misunderstood haha.',
+          ja: 'あ〜 そういうことか！誤解するところでした（笑）',
+          zh: '啊~ 原来如此！差点误会了哈哈',
+          es: '¡Ah~ ya entiendo! Casi lo malinterpreto.',
+          fr: "Ah~ je vois ! J'ai failli mal comprendre (rires)."
+        },
+        tip: '한국인의 "아니~"는 화난 거절이 아니에요! 말문을 부드럽게 열거나 억울함을 해명할 때 쓰는 K-드라마 만능 추임새예요.',
+        tipFr: "Le « 아니~ » coréen n'est pas un refus en colère ! C'est l'interjection passe-partout des K-dramas pour ouvrir la parole en douceur ou expliquer un malentendu."
+      },
+      {
+        id: 'drama_3',
+        image: 'images/scene-drama-wow.jpg',
+        qSide: 'right',
+        speakerQ: '지훈 (Seoul)',
+        speakerA: 'Chloe (UK)',
+        ko: '이거 오늘 마지막 하나 남은 거였어요!',
+        pron: '[이거 오늘 마지막 하나 나믄 거여써요!]',
+        rom: 'Igeo oneul majimak hana nameun geoyeosseoyo!',
+        tr: {
+          en: 'This was the very last one left today!',
+          ja: 'これ、今日最後の1個だったんですよ！',
+          zh: '这是今天最后剩的一份了！',
+          es: '¡Este era el último que quedaba hoy!',
+          fr: "C'était le tout dernier qui restait aujourd'hui !"
+        },
+        replyKo: '아, 진짜요?! 대박!',
+        replyRom: '[아, 진짜요?! 대박!]',
+        replyTr: {
+          en: 'Oh, really? No way / Awesome!',
+          ja: 'えっ、本当ですか？すごい！',
+          zh: '啊，真的吗？太厉害了！',
+          es: '¿En serio? ¡Increíble!',
+          fr: "Ah, vraiment ?! Génial !"
+        },
+        tip: '"진짜요?"의 끝을 올려서 놀란 표정과 함께 말하고, 바로 "대박!"을 붙이면 한국인 친구가 100% 빵 터집니다.',
+        tipFr: "Dites « 진짜요? » avec la voix qui monte et un air surpris, puis enchaînez « 대박 ! » : un ami coréen craque à 100 %."
+      },
+      {
+        id: 'drama_4',
+        speakerQ: 'Elena (Italy)',
+        image: 'images/scene-drama-4.jpg',
+        speakerA: '도현 (Seoul)',
+        ko: '헐… 설마요!',
+        pron: '[헐… 설마요!]',
+        rom: 'Heol… seolmayo!',
+        tr: {
+          en: 'Whoa… No way, you must be kidding!',
+          ja: 'えっ… まさか！',
+          zh: '天哪… 不会吧！',
+          es: '¡No puede ser… en serio?!',
+          fr: "Oh là… arrête, tu plaisantes !"
+        },
+        replyKo: '진짜예요. 저도 방금 들었어요.',
+        replyRom: '[진짜예요. 저도 방금 드러써요]',
+        replyTr: {
+          en: "It's real. I just heard it too.",
+          ja: 'マジですよ。私もさっき聞きました。',
+          zh: '真的。我也刚听说。',
+          es: 'Es verdad. Yo también lo acabo de oír.',
+          fr: "C'est vrai. Je viens de l'apprendre moi aussi."
+        },
+        tip: '친한 사이나 또래에게 충격적이거나 믿기 힘든 소식을 들었을 때 쓰는 리액션! 윗사람에겐 "어머, 정말요?"가 안전해요.',
+        tipFr: "La réaction quand on apprend une nouvelle choquante ou incroyable, entre amis ou avec quelqu'un du même âge ! Avec un aîné, « 어머, 정말요? » est plus sûr."
+      },
+      {
+        id: 'drama_5',
+        speakerQ: 'Aria (Singapore)',
+        image: 'images/scene-drama-5.jpg',
+        speakerA: '태오 (Seoul)',
+        ko: '잠시만요~ 저기요!',
+        pron: '[잠시만요~ 저기요!]',
+        rom: 'Jamsimanyo~ jeogiyo!',
+        tr: {
+          en: 'Just a second~ Excuse me!',
+          ja: 'ちょっと待ってください〜 すみません！',
+          zh: '等一下~ 打扰一下！',
+          es: '¡Un momento~ disculpe!',
+          fr: "Un instant~ excusez-moi !"
+        },
+        replyKo: '네, 무슨 일이세요?',
+        replyRom: '[네, 무스니리세요?]',
+        replyTr: {
+          en: 'Yes, how can I help you?',
+          ja: 'はい、どうされましたか？',
+          zh: '好的，请问有什么事？',
+          es: 'Sí, ¿en qué puedo ayudarle?',
+          fr: "Oui, qu'y a-t-il ?"
+        },
+        tip: '지하철에서 내릴 때, 식당에서 직원 부를 때, 길 비켜달라고 할 때 어디서나 통하는 생존 한국어 1위!',
+        tipFr: "Pour descendre du métro, appeler un serveur au restaurant ou demander le passage : le n°1 du coréen de survie, efficace partout !"
+      },
+      {
+        id: 'drama_6',
+        speakerQ: 'Sofia (Mexico)',
+        image: 'images/scene-drama-6.jpg',
+        speakerA: '시우 (Seoul)',
+        ko: '아이참~ 왜 그래요~',
+        pron: '[아이참~ 왜 그래요]',
+        rom: 'Aicham~ wae geuraeyo',
+        tr: {
+          en: 'Oh come on~ why are you being like that haha',
+          ja: 'もう〜 なんでそうなんですか（笑）',
+          zh: '哎呀~ 干嘛这样嘛哈哈',
+          es: '¡Ay vamos~ por qué dices eso jaja!',
+          fr: "Oh arrête~ pourquoi tu es comme ça ? (rires)"
+        },
+        replyKo: '그냥 장난친 거예요~',
+        replyRom: '[그냥 장난친 거예요~]',
+        replyTr: {
+          en: 'I was just teasing you~',
+          ja: 'ただの冗談ですよ〜',
+          zh: '只是开玩笑的啦~',
+          es: 'Solo estaba bromeando~',
+          fr: "Je te taquinais, c'est tout~"
+        },
+        tip: '로맨스 코미디 드라마에서 장난치거나 살짝 삐진 척할 때 나오는 귀엽고 다정한 표현이에요.',
+        tipFr: "Dans les comédies romantiques, l'expression mignonne et tendre quand on taquine ou qu'on fait semblant d'être un peu vexé."
+      },
+      {
+        id: "drama_7",
+        speakerQ: 'Léa (France)',
+        image: "images/scene-drama-7.jpg",
+        speakerA: '준서 (Seoul)',
+        ko: "이게 바로 운명인가 봐요.",
+        pron: "[이게 바로 운명인가 봐요]",
+        rom: "Ige baro unmyeong-in gabwayo.",
+        tr: { en: "I guess this is destiny.", ja: "これって運命なんでしょうね。", zh: "这大概就是命运吧。", es: "Creo que esto es el destino.", fr: "On dirait que c'est le destin." },
+        replyKo: "그쵸? 저도 방금 그 생각했어요.",
+        replyRom: "[그쵸? 저도 방금 그 생각해써요]",
+        replyTr: { en: "Right? I was just thinking the same thing.", ja: "ですよね？私も今同じこと思ってました。", zh: "对吧？我也刚想到这个。", es: "¿Verdad? Justo estaba pensando lo mismo.", fr: "N'est-ce pas ? J'y pensais justement." },
+        tip: "'~인가 봐요'는 추측을 조용히 얹는 말투예요. 두 사람이 우연히 마주친 드라마 장면처럼, 끝을 살짝 낮춰 혼잣말처럼 말하면 감성이 확 살아나요. '인연인가 봐요'로 바꿔도 좋아요.",
+        tipFr: "« ~인가 봐요 » pose une supposition à voix douce. Comme dans un drama où deux personnes se croisent par hasard, dites-le en baissant un peu la fin, comme pour vous-même : l'émotion monte d'un coup. On peut aussi dire « 인연인가 봐요 » (on dirait le destin)."
+      },
+      {
+        id: "drama_8",
+        speakerQ: 'Yuki (Japan)',
+        image: "images/scene-drama-8.jpg",
+        speakerA: '건우 (Seoul)',
+        ko: "나 지금 장난 아니에요.",
+        pron: "[나 지금 장난 아니에요]",
+        rom: "Na jigeum jangnan anieyo.",
+        tr: { en: "I'm not kidding around right now.", ja: "今、冗談じゃないんです。", zh: "我现在不是在开玩笑。", es: "Ahora no estoy bromeando.", fr: "Là, je ne plaisante pas du tout." },
+        replyKo: "알아요. 표정 보니까 진짜네요.",
+        replyRom: "[아라요. 표정 보니까 진짜네요]",
+        replyTr: { en: "I know. Your face says it's real.", ja: "分かってます。顔を見れば本気なのが分かります。", zh: "我知道，看你的表情就知道是真的。", es: "Lo sé. Tu cara dice que es en serio.", fr: "Je sais. Rien qu'à voir ton visage, c'est vrai." },
+        tip: "진심을 전할 때 쓰는 대사예요. '장난 아니에요'를 또박또박 끊어 말하면 드라마 주인공처럼 진심이 그대로 전해져요. 고백에도, 진지한 부탁에도 쓸 수 있어요.",
+        tipFr: "La réplique pour dire ce qu'on a vraiment sur le cœur. En détachant bien « 장난 아니에요 », on transmet sa sincérité comme le héros d'un drama. Ça marche pour une déclaration comme pour une demande sérieuse."
+      },
+      {
+        id: "drama_9",
+        speakerQ: 'Priya (India)',
+        image: "images/scene-drama-9.jpg",
+        speakerA: '선우 (Seoul)',
+        ko: "보고 싶었어요… 진짜 많이요.",
+        pron: "[보고 시퍼써요 진짜 마니요]",
+        rom: "Bogo sipeosseoyo… jinjja maniyo.",
+        tr: { en: "I missed you… really a lot.", ja: "会いたかったです…本当にたくさん。", zh: "我想你了……真的很多。", es: "Te extrañé… de verdad mucho.", fr: "Tu m'as manqué… vraiment beaucoup." },
+        replyKo: "저도요. 생각보다 훨씬요.",
+        replyRom: "[저도요. 생각보다 훨씬요]",
+        replyTr: { en: "Me too. Way more than I thought.", ja: "僕もです。思ってたよりずっと。", zh: "我也是。比想象的多得多。", es: "Yo también. Mucho más de lo que pensaba.", fr: "Moi aussi. Bien plus que je ne le pensais." },
+        tip: "공항·역에서 재회하는 드라마 단골 대사! 앞은 살짝 늘어뜨리고 '진짜 많이요'에서 눈을 맞추면 감정이 두 배가 돼요. 친구에게는 '보고 싶었어~'로 가볍게.",
+        tipFr: "La réplique culte des retrouvailles à l'aéroport ou à la gare ! Étirez le début, puis regardez dans les yeux sur « 진짜 많이요 » : l'émotion double. Entre amis, un simple « 보고 싶었어~ » suffit."
+      },
+      {
+        id: "drama_10",
+        speakerQ: 'Zara (UAE)',
+        image: "images/scene-drama-10.jpg",
+        speakerA: '성민 (Seoul)',
+        ko: "왜 눈물이 나지? 바람 때문인가 봐요…",
+        pron: "[왜 눈무리 나지? 바람 때문인가 봐요]",
+        rom: "Wae nunmuri naji? Baram ttaemun-in gabwayo…",
+        tr: { en: "Why am I tearing up? Must be the wind…", ja: "なんで涙が出るんだろう？風のせいかな…", zh: "怎么流泪了呢？大概是因为风吧……", es: "¿Por qué me salen lágrimas? Será por el viento…", fr: "Pourquoi je pleure ? Ça doit être le vent…" },
+        replyKo: "울고 싶으면 울어요.",
+        replyRom: "[울고 시프면 우러요]",
+        replyTr: { en: "Cry if you want to cry.", ja: "泣きたい時は泣いてください。", zh: "想哭的话就哭吧。", es: "Si quieres llorar, llora.", fr: "Pleure si tu en as envie." },
+        tip: "눈물을 감추려 '바람 때문인가 봐요'라고 얼버무릴 때, 상대가 손수건을 건네며 '울고 싶으면 울어요'라고 답해 주는 명장면 대사예요.",
+        tipFr: "Quand on cache ses larmes derrière un « ça doit être le vent », l'autre tend un mouchoir et répond « pleure si tu en as envie » : une scène d'anthologie."
+      }
+    ]
+  },
+  {
+    id: 'transport',
+    name: { en: '🚇 Transportation', ja: '🚇 交通', zh: '🚇 交通', es: '🚇 Transporte', fr: "🚇 Transport" },
+    image: 'images/scene-transport.jpg',
+    speakerQ: 'Luna (Netherlands)',
+    speakerA: '하윤 (Seoul)',
+    phrases: [
+      {
+        id: 'tr_1',
+        speakerQ: 'Luna (Netherlands)',
+        image: 'images/scene-transport.jpg',
+        speakerA: '하윤 (Seoul)',
+        ko: '명동에 어떻게 가요?',
+        pron: '[명동에 어떠케 가요]',
+        rom: 'Myeongdong-e eotteoke gayo?',
+        tr: { en: 'How do I get to Myeongdong?', ja: '明洞へはどう行きますか？', zh: '去明洞怎么走？', es: '¿Cómo llego a Myeongdong?', fr: "Comment je vais à Myeongdong ?" },
+        replyKo: '지하철 4호선을 타세요.',
+        replyRom: '[지하철 사호서늘 타세요]',
+        replyTr: { en: 'Take subway Line 4.', ja: '地下鉄4号線に乗ってください。', zh: '请坐地铁4号线。', es: 'Tome la línea 4 del metro.', fr: "Prenez la ligne 4 du métro." },
+        tip: '지하철역 입구에서 "명동역 몇 번 출구예요?"라고 이어서 물어보면 완벽해요.',
+        tipFr: "Devant la bouche de métro, enchaînez avec « 명동역 몇 번 출구예요? » (quelle sortie pour Myeongdong ?) et c'est parfait."
+      },
+      {
+        id: 'tr_2',
+        speakerQ: 'Camila (Colombia)',
+        image: 'images/scene-bus.jpg',
+        speakerA: '지아 (Seoul)',
+        ko: '이 버스 서울역에 가요?',
+        pron: '[이 버스 서우려게 가요]',
+        rom: 'I beoseu Seoul-yeog-e gayo?',
+        tr: { en: 'Does this bus go to Seoul Station?', ja: 'このバスはソウル駅に行きますか？', zh: '这趟公交车去首尔站吗？', es: '¿Este autobús va a la estación de Seúl?', fr: "Ce bus va bien à la gare de Séoul ?" },
+        replyKo: '아니요, 반대편에서 타셔야 해요.',
+        replyRom: '[아니요, 반대펴네서 타셔야 해요]',
+        replyTr: { en: 'No, you need to take it from the opposite side.', ja: 'いいえ、反対側から乗ってください。', zh: '不去，您要到对面去坐。', es: 'No, tiene que tomarlo en la parada de enfrente.', fr: "Non, il faut le prendre de l'autre côté." },
+        tip: '버스 기사님께 탈 때 짧게 "서울역 가요?"라고 물어도 친절히 알려주십니다.',
+        tipFr: "En montant, un simple « 서울역 가요? » (vous allez à la gare de Séoul ?) au chauffeur suffit : il vous répondra gentiment."
+      },
+      {
+        id: 'tr_3',
+        speakerQ: 'Valentina (Chile)',
+        image: 'images/scene-taxi.jpg',
+        speakerA: '태윤 (Driver)',
+        ko: '여기서 세워 주세요.',
+        pron: '[여기서 세워 주세요]',
+        rom: 'Yeogiseo sewo juseyo.',
+        tr: { en: 'Please drop me off here.', ja: 'ここで降ろしてください。', zh: '请在这里停车。', es: 'Por favor, déjeme aquí.', fr: "Arrêtez-vous ici, s'il vous plaît." },
+        replyKo: '네, 오른쪽에 바로 세워드릴게요.',
+        replyRom: '[네, 오른쪽에 바로 세워드릴께요]',
+        replyTr: { en: 'Sure, I will pull over right here.', ja: 'はい、右側にすぐ停めますね。', zh: '好的，马上靠右停。', es: 'Claro, paro aquí mismo a la derecha.', fr: "Bien sûr, je m'arrête juste à droite." },
+        tip: '택시에서 목적지 근처에 도착했을 때 꼭 쓰는 표현이에요!',
+        tipFr: "L'expression indispensable en taxi, quand vous arrivez près de la destination !"
+      },
+      {
+        id: "tr_4",
+        image: "images/scene-taxi-lost.jpg",
+        speakerQ: '진우 (Driver)',
+        speakerA: 'Maya (Israel)',
+        ko: "어서 오세요. 어디로 갈까요?",
+        pron: "[어서 오세요. 어디로 갈까요?]",
+        rom: "Eoseo oseyo. Eodiro galkkayo?",
+        tr: { en: "Welcome! Where would you like to go?", ja: "いらっしゃいませ。どちらまで行かれますか？", zh: "您好，请问您去哪里？", es: "¡Bienvenido! ¿A dónde vamos?", fr: "Bienvenue ! Où allez-vous ?" },
+        replyKo: "안녕하세요! 타임스퀘어로 가 주세요.",
+        replyRom: "[안녕하세요! 타임스퀘어로 가 주세요]",
+        replyTr: { en: "Hello! To Times Square, please.", ja: "こんにちは！タイムズスクエアまでお願いします。", zh: "你好！请去时代广场。", es: "¡Hola! A Times Square, por favor.", fr: "Bonjour ! À Times Square, s'il vous plaît." },
+        tip: "택시에 타면 기사님이 '어디로 갈까요?'라고 물어요. 목적지 이름 뒤에 '~(으)로 가 주세요'를 붙이면 어디든 갈 수 있어요!",
+        tipFr: "En montant dans un taxi, le chauffeur demande « 어디로 갈까요? » (où allez-vous ?). Mettez le nom du lieu suivi de « ~(으)로 가 주세요 » et vous irez n'importe où !"
+      },
+      {
+        id: "tr_5",
+        image: "images/scene-subway-platform.jpg",
+        speakerQ: 'Ines (Portugal)',
+        speakerA: '서윤 (Seoul)',
+        ko: "잠시만요, 이거 반대 방향이죠?",
+        pron: "[잠시만요, 이거 반대 방향이죠]",
+        rom: "Jamsimanyo, igeo bandae banghyang-ijyo?",
+        tr: { en: "Wait, isn't this the opposite direction?", ja: "すみません、これ逆方向ですよね？", zh: "等一下，这是反方向吧？", es: "Perdón, ¿esto no va en la dirección contraria?", fr: "Un instant, on ne va pas dans la direction opposée ?" },
+        replyKo: "네, 반대편에서 타세요. 저도 방금 헤맸어요.",
+        replyRom: "[네, 반대펴네서 타세요. 저도 방금 헤매써요]",
+        replyTr: { en: "Yes, take it from the other side. I just got lost too.", ja: "はい、反対側から乗ってください。私もさっき迷いました。", zh: "对，要去对面坐。我刚才也迷路了。", es: "Sí, tómelo del otro lado. Yo también me acabo de perder.", fr: "Oui, prenez-le de l'autre côté. Je me suis perdu tout à l'heure aussi." },
+        tip: "지하철에서 방향 확인할 때 '이거 맞아요?'보다 '반대 방향이죠?'가 훨씬 자연스러워요. 끝을 올리면 확인하는 말투가 돼요.",
+        tipFr: "Pour vérifier la direction dans le métro, « 반대 방향이죠? » (c'est bien la direction opposée ?) sonne bien plus naturel que « c'est le bon ? ». Avec la voix qui monte, cela devient une vraie question de vérification."
+      },
+      {
+        id: "tr_6",
+        image: "images/scene-taxi-music.jpg",
+        speakerQ: '철민 (Driver)',
+        speakerA: 'Elif (Türkiye)',
+        ko: "어떤 노래 좋아하세요?",
+        pron: "[어떤 노래 조아하세요?]",
+        rom: "Eotteon norae joahaseyo?",
+        tr: { en: "What kind of songs do you like?", ja: "どんな歌が好きですか？", zh: "您喜欢什么歌？", es: "¿Qué tipo de música le gusta?", fr: "Quel genre de chansons vous aimez ?" },
+        replyKo: "저는 발라드요!",
+        replyRom: "[저는 발라드요]",
+        replyTr: { en: "I like ballads!", ja: "私はバラードです！", zh: "我喜欢抒情歌！", es: "¡Me gustan las baladas!", fr: "Moi, les ballades !" },
+        tip: "한국 택시 기사님들은 노래 듣는 걸 정말 좋아해요. '노래 좀 틀어 주세요'에 이어 취향을 이야기하면 금방 친근한 대화가 시작돼요.",
+        tipFr: "Les chauffeurs de taxi coréens adorent la musique. Après « 노래 좀 틀어 주세요 » (mettez un peu de musique), parlez de vos goûts : la conversation devient vite amicale."
+      },
+      {
+        id: "tr_7",
+        image: "images/scene-bus-ride.jpg",
+        qSide: "right",
+        speakerQ: 'Noah (Australia)',
+        speakerA: '민서 (Seoul)',
+        ko: "저, 다음 정류장에서 내려요!",
+        pron: "[저, 다음 정류장에서 내려요]",
+        rom: "Jeo, daeum jeongnyujang-eseo naeryeoyo!",
+        tr: { en: "I'm getting off at the next stop!", ja: "次の停留所で降ります！", zh: "我在下一站下车！", es: "¡Me bajo en la próxima parada!", fr: "Moi, je descends au prochain arrêt !" },
+        replyKo: "네??",
+        replyRom: "[네??]",
+        replyTr: { en: "What?!", ja: "えっ？！", zh: "什么？！", es: "¡¿Qué?!", fr: "Pardon ?!" },
+        tip: "만석 버스에서 문 쪽으로 나가야 할 때 옆 사람에게 '저, 다음 정류장에서 내려요!'라고 말하면 깜짝 놀라며 얼른 길을 비켜줘요.",
+        tipFr: "Dans un bus bondé, pour rejoindre la porte, dites au voisin « 저, 다음 정류장에서 내려요! » (moi, je descends au prochain arrêt !) : il sursaute et vous laisse vite passer."
+      },
+      {
+        id: "tr_8",
+        image: "images/scene-taxi-airport.jpg",
+        qSide: "right",
+        speakerQ: 'Anya (Russia)',
+        speakerA: '성호 (Driver)',
+        ko: "조금만 빨리 가 주세요, 비행기 놓치겠어요!",
+        pron: "[조금만 빨리 가 주세요, 비행기 놓치겠어요]",
+        rom: "Jogeumman ppalli ga juseyo, bihaenggi nochigesseoyo!",
+        tr: { en: "Please go a little faster, I'm going to miss my flight!", ja: "もう少し急いでください、飛行機に乗り遅れます！", zh: "请稍微开快点，我要赶不上飞机了！", es: "¡Vaya un poco más rápido, voy a perder el avión!", fr: "Un peu plus vite, s'il vous plaît, je vais rater mon avion !" },
+        replyKo: "네, 안전하게 최대한 빨리 모셔 드릴게요!",
+        replyRom: "[네, 안전하게 최대한 빨리 모셔 드릴께요]",
+        replyTr: { en: "Okay, I'll get you there as fast as I safely can!", ja: "はい、安全にできるだけ急ぎますね！", zh: "好的，我会安全地尽快送您到！", es: "¡Vale, le llevo lo más rápido que pueda con seguridad!", fr: "Entendu, je vous emmène au plus vite, en toute sécurité !" },
+        tip: "'~겠어요'는 곧 일어날 일을 걱정할 때 쓰는 말투예요. 다급할수록 '조금만'을 붙여 공손하게 말하면 기사님이 더 신경 써 주세요.",
+        tipFr: "« ~겠어요 » exprime l'inquiétude pour ce qui va arriver. Plus c'est urgent, plus il faut ajouter « 조금만 » (juste un peu) pour rester poli : le chauffeur fera encore plus attention."
+      },
+      {
+        id: "tr_9",
+        image: "images/scene-subway-charge.jpg",
+        speakerQ: 'Rakel (Iceland)',
+        speakerA: '채원 (Seoul)',
+        ko: "교통카드 충전은 어디서 해요?",
+        pron: "[교통카드 충전은 어디서 해요]",
+        rom: "Gyotongkadeu chungjeon-eun eodiseo haeyo?",
+        tr: { en: "Where can I top up my transit card?", ja: "交通カードのチャージはどこでできますか？", zh: "交通卡在哪里充值？", es: "¿Dónde puedo recargar la tarjeta de transporte?", fr: "Où est-ce que je peux recharger ma carte de transport ?" },
+        replyKo: "저기 기계에서 바로 하실 수 있어요.",
+        replyRom: "[저기 기게에서 바로 하실 수 이써요]",
+        replyTr: { en: "You can do it right at that machine over there.", ja: "あそこの機械ですぐできますよ。", zh: "在那台机器上就能直接充。", es: "Puede hacerlo en esa máquina de ahí.", fr: "Vous pouvez le faire à la machine, juste là-bas." },
+        tip: "편의점에서도 충전돼요. '편의점에서도 충전되나요?'라고 이어 물으면 더 편해요. 티머니(T-money) 카드는 지하철·버스·택시 모두 통해요.",
+        tipFr: "On peut aussi recharger en supérette : demandez « 편의점에서도 충전되나요? » (on peut recharger en supérette aussi ?). La carte T-money marche dans le métro, le bus et le taxi."
+      },
+      {
+        id: "tr_10",
+        image: "images/scene-taxi-night.jpg",
+        qSide: "right",
+        speakerQ: 'Karin (Sweden)',
+        speakerA: '기석 (Driver)',
+        ko: "기사님, 저… 서울이 처음이에요.",
+        pron: "[기사님, 저… 서울이 처으미에요]",
+        rom: "Gisanim, jeo… Seo-ur-i cheoeum-ieyo.",
+        tr: { en: "Driver, I… it's my first time in Seoul.", ja: "運転手さん、私…ソウルは初めてなんです。", zh: "师傅，我……是第一次来首尔。", es: "Chofer, yo… es mi primera vez en Seúl.", fr: "Monsieur, moi… c'est la première fois que je viens à Séoul." },
+        replyKo: "그래요? 그럼 오늘부터 서울 시민이네요!",
+        replyRom: "[그래요? 그럼 오늘부터 서울 시미니네요]",
+        replyTr: { en: "Really? Then you're a Seoul citizen starting today!", ja: "そうなんですか？じゃあ今日からソウル市民ですね！", zh: "是吗？那从今天起您就是首尔市民了！", es: "¿Ah, sí? ¡Entonces desde hoy es ciudadano de Seúl!", fr: "Ah oui ? Alors à partir d'aujourd'hui, vous êtes un Séoulite !" },
+        tip: "한국 기사님들은 이런 한마디에 정말 잘 대해 주세요. 창밖으로 남산타워가 보이면 '저게 남산타워예요?'라고 이어 물어보세요.",
+        tipFr: "Les chauffeurs coréens sont adorables avec une petite phrase comme celle-ci. Si la Namsan Tower apparaît par la fenêtre, enchaînez : « 저게 남산타워예요? » (c'est la Namsan Tower ?)."
+      }
+    ]
+  },
+  {
+    id: 'meals',
+    name: { en: '🍲 Meals & Cafe', ja: '🍲 食事・カフェ', zh: '🍲 美食与咖啡', es: '🍲 Comida y Café', fr: "🍲 Repas & Café" },
+    image: 'images/scene-meals.jpg',
+    speakerQ: 'Carlos (Spain)',
+    speakerA: '윤서 (Chef)',
+    phrases: [
+      {
+        id: 'meal_1',
+        image: 'images/scene-meals.jpg',
+        speakerQ: 'Carlos (Spain)',
+        speakerA: '윤서 (Chef)',
+        ko: '여기 제일 맛있는 게 뭐예요?',
+        pron: '[여기 제일 마신는 게 뭐예요]',
+        rom: 'Yeogi jeil masinneun ge mwoyeyo?',
+        tr: { en: 'What is the most delicious dish here?', ja: 'ここで一番美味しいメニューは何ですか？', zh: '这里最好吃的是什么？', es: '¿Cuál es el plato más delicioso aquí?', fr: "Quel est le plat le meilleur ici ?" },
+        replyKo: '돌솥비빔밥이 제일 인기 많아요!',
+        replyRom: '[돌솓삐빔빠비 제일 인기 마나요]',
+        replyTr: { en: 'Hot stone bibimbap is our most popular!', ja: '石焼ビビンバが一番人気です！', zh: '石锅拌饭最受欢迎！', es: '¡El bibimbap en olla de piedra es el más popular!', fr: "Le bibimbap en bol de pierre, c'est le plus demandé !" },
+        tip: '주문 후 음식이 나오면 "와, 대박! 진짜 맛있겠다~"라고 하면 사장님이 서비스 주실지도 몰라요!',
+        tipFr: "Quand le plat arrive, un « 와, 대박! 진짜 맛있겠다~ » (waouh, trop fort ! ça a l'air délicieux~) peut vous valoir un petit quelque chose offert par le patron !"
+      },
+      {
+        id: 'meal_2',
+        image: 'images/scene-spicy.jpg',
+        speakerQ: 'Liam (Ireland)',
+        speakerA: '다은 (Chef)',
+        ko: '안 맵게 해 주세요.',
+        pron: '[안 맵께 해 주세요]',
+        rom: 'An maepge hae juseyo.',
+        tr: { en: 'Please make it not spicy.', ja: '辛くしないでください。', zh: '请不要放辣。', es: 'Por favor, hágalo sin picante.', fr: "Pas épicé, s'il vous plaît." },
+        replyKo: '네, 덜 맵게 해 드릴게요.',
+        replyRom: '[네, 덜 맵께 해 드릴께요]',
+        replyTr: { en: "Okay, I'll make it less spicy.", ja: 'はい、辛さ控えめにしますね。', zh: '好的，会做清淡一点。', es: 'Vale, lo haré menos picante.', fr: "Entendu, je vous le fais moins épicé." },
+        tip: '살짝만 맵게 원하면 "조금만 맵게 해 주세요"라고 말해보세요.',
+        tipFr: "Si vous voulez juste un peu de piquant, dites « 조금만 맵게 해 주세요 » (rendez-le juste un peu épicé)."
+      },
+      {
+        id: 'meal_3',
+        image: 'images/scene-cafe.jpg',
+        qSide: 'right',
+        speakerQ: 'Leo (Germany)',
+        speakerA: '은서 (Barista)',
+        ko: '아이스 아메리카노 한 잔 주세요.',
+        pron: '[아이스 아메리카노 한 잔 주세요]',
+        rom: 'Aiseu amerikano han jan juseyo.',
+        tr: { en: 'One iced Americano, please.', ja: 'アイスアメリカーノを1杯ください。', zh: '请给我一杯冰美式咖啡。', es: 'Un americano helado, por favor.', fr: "Un américano glacé, s'il vous plaît." },
+        replyKo: '매장에서 드세요, 테이크아웃하세요?',
+        replyRom: '[매장에서 드세요, 테이크아우타세요?]',
+        replyTr: { en: 'For here or to go?', ja: '店内でお召し上がりですか、お持ち帰りですか？', zh: '堂食还是打包？', es: '¿Para tomar aquí o para llevar?', fr: "Sur place ou à emporter ?" },
+        tip: '겨울에도 한국에선 "얼죽아(얼어 죽어도 아이스 아메리카노)" 문화가 유명해요!',
+        tipFr: "Même en hiver, la Corée a sa fameuse culture du « 얼죽아 » : plutôt mourir de froid que renoncer à son américano glacé !"
+      },
+      {
+        id: "meal_4",
+        image: "images/scene-service.jpg",
+        qSide: "right",
+        speakerQ: 'Ethan (USA)',
+        speakerA: '소윤 (Owner)',
+        ko: "사장님, 여기 서비스 좀 주세요~",
+        pron: "[사장님, 여기 서비스 좀 주세요]",
+        rom: "Sajangnim, yeogi seobiseu jom juseyo~",
+        tr: { en: "Owner-nim, a little something on the house, please~", ja: "社長、ちょっとサービスしてください〜", zh: "老板，给我们加点赠品吧~", es: "Dueño, ¿nos invita algo?~", fr: "Patron, et un petit quelque chose offert pour nous ?~" },
+        replyKo: "아이고, 알겠어요! 계란말이 한 조각 서비스로 드릴게요!",
+        replyRom: "[아이고, 알겠어요! 계란마리 한 조각 서비스로 드릴께요]",
+        replyTr: { en: "Oh alright! I'll throw in a slice of rolled omelette on the house!", ja: "はいはい、わかりました！卵焼き一切れサービスしますね！", zh: "哎呀，行吧！送您一块鸡蛋卷！", es: "¡Ay, vale! ¡Le invito un trozo de tortilla coreana!", fr: "Bon, d'accord ! Je vous offre une part de gyeranmari !" },
+        tip: "'서비스'는 한국에서 공짜로 더 주는 것을 뜻해요. 웃으면서 살짝 애교를 섞어 말하면 정말로 뭐가 나옵니다. 기분 좋게 부탁하는 게 포인트!",
+        tipFr: "« 서비스 » veut dire offert, en plus et gratuitement. Avec un sourire et un peu de charme, on vous apporte vraiment quelque chose. Le secret : demander de bonne humeur !"
+      },
+      {
+        id: "meal_5",
+        image: "images/scene-meals-wow.jpg",
+        speakerQ: 'Meera (India)',
+        speakerA: '예린 (Chef)',
+        ko: "와, 이거 실화예요? 진짜 맛있어요!",
+        pron: "[와, 이거 실화예요? 진짜 마시써요]",
+        rom: "Wa, igeo silhwayeyo? Jinjja masisseoyo!",
+        tr: { en: "Whoa, is this for real? It's so good!", ja: "わあ、これ現実ですか？本当に美味しい！", zh: "哇，这是真的吗？太好吃了！", es: "¡Guau, ¿esto es real? ¡Está buenísimo!", fr: "Waouh, c'est pour de vrai ? C'est vraiment délicieux !" },
+        replyKo: "후후, 비법은 영업 비밀이에요~",
+        replyRom: "[후후, 비버븐 영업 비미리에요]",
+        replyTr: { en: "Hehe, the secret recipe is a trade secret~", ja: "ふふ、秘訣は企業秘密です〜", zh: "呵呵，秘诀是商业秘密~", es: "Jeje, la receta es secreto de la casa~", fr: "Hé hé, la recette, c'est un secret de la maison~" },
+        tip: "'실화예요?'는 믿기 힘들 만큼 좋을 때 쓰는 요즘 표현이에요. 친구끼리는 '실화냐?'라고도 해요. 사장님께는 '실화예요?'가 딱 좋아요.",
+        tipFr: "« 실화예요? » (c'est pour de vrai ?) est l'expression du moment quand c'est incroyablement bon. Entre amis on dit aussi « 실화냐? ». Au patron, « 실화예요? » est parfait."
+      },
+      {
+        id: "meal_6",
+        image: "images/scene-side-dishes.jpg",
+        speakerQ: 'Thao (Vietnam)',
+        speakerA: '나윤 (Owner)',
+        ko: "여기 반찬 리필도 돼요?",
+        pron: "[여기 반찬 리피르도 돼요]",
+        rom: "Yeogi banchan ripil-do dwaeyo?",
+        tr: { en: "Can we get refills on the side dishes too?", ja: "おかずのおかわりもできますか？", zh: "小菜也可以续吗？", es: "¿También se pueden repetir los acompañamientos?", fr: "On peut avoir du rab de banchan ?" },
+        replyKo: "네, 얼마든지 더 드릴게요!",
+        replyRom: "[네, 얼마든지 더 드릴께요]",
+        replyTr: { en: "Yes, we can refill them as much as you like!", ja: "はい、いくらでもおかわりできますよ！", zh: "可以，想吃多少都可以加！", es: "¡Sí, se los repongo las veces que quiera!", fr: "Oui, autant que vous voulez !" },
+        tip: "한국 식당 반찬은 대부분 무료 리필이에요. '리필' 대신 '더 주세요'라고 해도 똑같이 통해요. 김치 더 달라고 할 때도 이 문장 그대로!",
+        tipFr: "Dans les restaurants coréens, les banchan sont presque toujours resservis à volonté. On peut dire « 더 주세요 » (encore, s'il vous plaît) au lieu de « 리필 » : c'est pareil. Et pour plus de kimchi, c'est la même phrase !"
+      },
+      {
+        id: "meal_7",
+        image: "images/scene-spicy-question.jpg",
+        speakerQ: 'Hugo (France)',
+        speakerA: '시은 (Chef)',
+        ko: "이거… 저한테 너무 매울까요?",
+        pron: "[이거 저한테 너무 매울까요]",
+        rom: "Igeo… jeohante neomu maeulkka yo?",
+        tr: { en: "Will this be too spicy for me?", ja: "これ…私には辛すぎますか？", zh: "这个……对我来说会不会太辣？", es: "¿Esto… será demasiado picante para mí?", fr: "Ça… ce ne sera pas trop épicé pour moi ?" },
+        replyKo: "조금만 드셔 보세요. 반하면 못 끊어요~",
+        replyRom: "[조금만 드셔 보세요. 반하믄 모 끄너요]",
+        replyTr: { en: "Try just a little. Once you're hooked you can't stop~", ja: "少しだけ食べてみてください。ハマったら止まりませんよ〜", zh: "先尝一点点吧。上瘾了就停不下来~", es: "Pruebe un poquito. Cuando le guste, no podrá parar~", fr: "Goûtez juste un peu. Après, on ne peut plus s'arrêter~" },
+        tip: "'반하다'는 푹 빠진다는 뜻이에요. 음식에도 사람에도 쓸 수 있어서 드라마에서 정말 많이 나와요. 매운 음식 앞에서는 '조금만 맵게 해 주세요'도 함께 외워 두세요.",
+        tipFr: "« 반하다 » signifie tomber sous le charme : d'un plat comme d'une personne, d'où son usage permanent dans les dramas. Devant un plat épicé, retenez aussi « 조금만 맵게 해 주세요 »."
+      },
+      {
+        id: "meal_8",
+        image: "images/scene-water-call.jpg",
+        speakerQ: 'Siti (Malaysia)',
+        speakerA: '유나 (Chef)',
+        ko: "저기요~ 여기 물 좀 주세요!",
+        pron: "[저기요 여기 물 좀 주세요]",
+        rom: "Jeogiyo~ yeogi mul jom juseyo!",
+        tr: { en: "Excuse me~ some water here, please!", ja: "すみませ〜ん、お水をください！", zh: "服务员~ 请给点水！", es: "¡Disculpe~ agua por aquí, por favor!", fr: "Excusez-moi~ de l'eau ici, s'il vous plaît !" },
+        replyKo: "네, 바로 갖다 드릴게요!",
+        replyRom: "[네, 바로 갇따 드릴께요]",
+        replyTr: { en: "Yes, coming right up!", ja: "はい、すぐお持ちします！", zh: "好的，马上送来！", es: "¡Sí, ahora mismo se lo llevo!", fr: "Oui, j'arrive tout de suite !" },
+        tip: "한국 식당은 물이 셀프인 곳도 많아요. 정수기가 보이면 직접 가져다 드셔도 돼요. '저기요~'는 식당에서 직원을 부를 때 쓰는 만능 말!",
+        tipFr: "Dans beaucoup de restaurants coréens, l'eau est en libre-service : s'il y a une fontaine, servez-vous. Et « 저기요~ » est le mot magique pour appeler le personnel !"
+      },
+      {
+        id: "meal_9",
+        image: "images/scene-takeout.jpg",
+        speakerQ: 'Putri (Indonesia)',
+        speakerA: '하린 (Owner)',
+        ko: "이거 포장해 주실 수 있어요?",
+        pron: "[이거 포장해 주실 수 이써요]",
+        rom: "Igeo pojanghae jusil su isseoyo?",
+        tr: { en: "Could you pack this up to go?", ja: "これ、持ち帰りにしてもらえますか？", zh: "这个可以打包吗？", es: "¿Podría envolverlo para llevar?", fr: "Vous pouvez me l'emballer pour emporter ?" },
+        replyKo: "네, 예쁘게 싸 드릴게요!",
+        replyRom: "[네, 예쁘게 싸 드릴께요]",
+        replyTr: { en: "Sure, I'll pack it up nicely for you!", ja: "はい、きれいに包みますね！", zh: "好的，我给您包得漂亮点！", es: "¡Claro, se lo empaqueto bien!", fr: "Bien sûr, je vous fais un joli paquet !" },
+        tip: "음식이 남으면 '포장해 주세요'가 자연스러워요. 용기 값이 따로 있는 곳도 있으니 '용기 값 있어요?'를 이어 물어보면 좋아요.",
+        tipFr: "S'il reste de la nourriture, « 포장해 주세요 » (à emporter, s'il vous plaît) est naturel. Certains endroits font payer le contenant : enchaînez avec « 용기 값 있어요? » (le contenant est payant ?)."
+      },
+      {
+        id: "meal_10",
+        image: "images/scene-recommend.jpg",
+        speakerQ: 'Diego (Mexico)',
+        speakerA: '아린 (Chef)',
+        ko: "현지인 맛집 하나만 추천해 주세요!",
+        pron: "[현지인 맛집 하나만 추천해 주세요]",
+        rom: "Hyeonjiin matjip hanaman chucheonhae juseyo!",
+        tr: { en: "Recommend me one local favorite spot!", ja: "地元の名店をひとつ教えてください！", zh: "请推荐一家本地人爱去的店！", es: "¡Recomiéndeme un lugar favorito de los locales!", fr: "Recommandez-moi une bonne adresse où vont les gens du coin !" },
+        replyKo: "그럼요. 제 단골집 알려 드릴게요!",
+        replyRom: "[그럼요. 제 단골집 알려 드릴께요]",
+        replyTr: { en: "Of course. I'll tell you my regular spot!", ja: "もちろんです。私の行きつけのお店を教えますね！", zh: "当然。我把常去的老店告诉您！", es: "¡Claro! Le digo mi sitio de siempre.", fr: "Avec plaisir. Je vous donne l'adresse de mon resto habituel !" },
+        tip: "'맛집'은 한국인이 가장 좋아하는 단어예요. '단골집'은 늘 가는 단골 가게라는 뜻! 추천받으면 '와, 진짜요? 감사합니다!'로 화답해 보세요.",
+        tipFr: "« 맛집 » (bonne adresse) est le mot préféré des Coréens. « 단골집 », c'est l'adresse où l'on va toujours. Si on vous recommande quelque chose, répondez « 와, 진짜요? 감사합니다! »."
+      }
+    ]
+  },
+  {
+    id: 'shopping',
+    name: { en: '🛍️ Shopping', ja: '🛍️ ショッピング', zh: '🛍️ 购物', es: '🛍️ Compras', fr: "🛍️ Shopping" },
+    image: 'images/scene-shopping.jpg',
+    speakerQ: 'Malee (Thailand)',
+    speakerA: '연우 (Staff)',
+    phrases: [
+      {
+        id: 'shop_1',
+        speakerQ: 'Malee (Thailand)',
+        image: 'images/scene-shopping.jpg',
+        qSide: 'right',
+        speakerA: '연우 (Staff)',
+        ko: '이거 요즘 제일 잘 나가요?',
+        pron: '[이거 요즘 제일 잘 나가요]',
+        rom: 'Igeo yojeum jeil jal nagayo?',
+        tr: { en: 'Is this the best-seller lately?', ja: 'これ最近一番人気ですか？', zh: '这个最近卖得最好吗？', es: '¿Es esto lo más vendido últimamente?', fr: "C'est ce qui se vend le plus en ce moment ?" },
+        replyKo: '네! 외국인 손님들한테도 완전 인기예요.',
+        replyRom: '[네! 외국인 손님들한테도 완전 인기예요]',
+        replyTr: { en: 'Yes! Super popular among travelers too.', ja: 'はい！外国人のお客様にも大人気です。', zh: '是的！在外国游客中也很火。', es: '¡Sí! Es muy popular entre los turistas también.', fr: "Oui ! Les voyageurs étrangers en raffolent aussi." },
+        tip: '올리브영이나 성수동 팝업스토어에서 직원에게 물어볼 때 최고인 자연스러운 표현!',
+        tipFr: "L'expression la plus naturelle pour demander à un vendeur chez Olive Young ou dans un pop-up de Seongsu !"
+      },
+      {
+        id: 'shop_2',
+        speakerQ: 'Linh (Vietnam)',
+        speakerA: '지원 (Staff)',
+        image: 'images/scene-checkout.jpg',
+        ko: '텍스프리(세금 환급) 되나요?',
+        pron: '[텍스프리 되나요]',
+        rom: 'Tekseupeuri doenayo?',
+        tr: { en: 'Is tax refund available here?', ja: '免税（タックスフリー）できますか？', zh: '这里可以退税吗？', es: '¿Tienen devolución de impuestos (tax free)?', fr: "La détaxe est possible ici ?" },
+        replyKo: '네, 여권 보여주시면 바로 해 드려요!',
+        replyRom: '[네, 여권 보여주시며는 바로 해 드려요]',
+        replyTr: { en: 'Yes, show me your passport for instant refund!', ja: 'はい、パスポートを見せていただければすぐ対応します！', zh: '可以的，出示护照就能直接办理！', es: '¡Sí, muestre su pasaporte para el reembolso inmediato!', fr: "Oui, montrez-moi votre passeport et c'est fait tout de suite !" },
+        tip: '여권을 꼭 챙겨가면 계산대에서 즉시 환급(Immediate Tax Refund)을 받을 수 있는 곳이 많아요.',
+        tipFr: "Emportez votre passeport : beaucoup d'endroits font la détaxe immédiate au moment de payer."
+      },
+      {
+        id: "shop_3",
+        image: "images/scene-shop-style.jpg",
+        speakerQ: 'Ayaka (Japan)',
+        speakerA: '수아 (Staff)',
+        ko: "와, 이거 완전 내 스타일이에요!",
+        pron: "[와, 이거 완전 내 스타이리에요]",
+        rom: "Wa, igeo wanjeon nae seutair-ieyo!",
+        tr: { en: "Wow, this is totally my style!", ja: "わあ、これ完全に私のタイプ！", zh: "哇，这完全是我的风格！", es: "¡Guau, esto es totalmente mi estilo!", fr: "Waouh, c'est complètement mon style !" },
+        replyKo: "그쵸? 이거 오늘 딱 하나 남았어요!",
+        replyRom: "[그쵸? 이거 오늘 딱 하나 나마써요]",
+        replyTr: { en: "Right? There's only one left today!", ja: "ですよね？これ今日1枚だけ残ってるんです！", zh: "对吧？这个今天只剩一件了！", es: "¿Verdad? ¡Hoy queda solo una!", fr: "N'est-ce pas ? Il n'en reste qu'un aujourd'hui !" },
+        tip: "'내 스타일이에요'는 옷, 카페, 음악까지 다 쓸 수 있어요. 드라마 쇼핑 신에 꼭 나오는 대사라서, 이 한마디면 직원이 확 친절해져요.",
+        tipFr: "« 내 스타일이에요 » (c'est mon style) marche pour les vêtements, les cafés, la musique. C'est la réplique obligée des scènes de shopping dans les dramas, et avec ça, le vendeur devient tout de suite adorable."
+      },
+      {
+        id: "shop_4",
+        image: "images/scene-shop-colors.jpg",
+        speakerQ: 'Clara (Germany)',
+        speakerA: '가은 (Staff)',
+        ko: "이거 다른 색깔도 있어요?",
+        pron: "[이거 다른 색깔도 이써요]",
+        rom: "Igeo dareun saekkkal-do isseoyo?",
+        tr: { en: "Do you have this in another color?", ja: "これ、他の色もありますか？", zh: "这个有其他颜色吗？", es: "¿Lo tiene en otro color?", fr: "Vous l'avez dans une autre couleur ?" },
+        replyKo: "네, 아이보리랑 라벤더도 있어요.",
+        replyRom: "[네, 아이보리랑 라벤더도 이써요]",
+        replyTr: { en: "Yes, we also have ivory and lavender.", ja: "はい、アイボリーとラベンダーもあります。", zh: "有的，还有象牙白和薰衣草色。", es: "Sí, también tenemos marfil y lavanda.", fr: "Oui, on l'a aussi en ivoire et en lavande." },
+        tip: "사이즈를 물을 땐 '이거 더 큰 사이즈 있어요?'라고 하면 돼요. 한국은 프리사이즈 옷도 많으니 입어 보고 결정하는 게 좋아요.",
+        tipFr: "Pour la taille, demandez « 이거 더 큰 사이즈 있어요? » (vous l'avez en plus grand ?). En Corée, beaucoup de vêtements sont en taille unique : mieux vaut essayer avant de décider."
+      },
+      {
+        id: "shop_5",
+        image: "images/scene-shop-discount.jpg",
+        speakerQ: 'Arjun (India)',
+        speakerA: '예나 (Market)',
+        ko: "조금만 깎아 주세요~",
+        pron: "[조금만 깍까 주세요]",
+        rom: "Jogeumman kkakka juseyo~",
+        tr: { en: "Give me a little discount~", ja: "少し安くしてください〜", zh: "便宜一点吧~", es: "Hágame un descuento~", fr: "Un petit rabais, allez~" },
+        replyKo: "아이고, 여긴 정찰제예요. 대신 사은품 드릴게요!",
+        replyRom: "[아이고, 여긴 정찰제예요. 대신 사으품 드릴께요]",
+        replyTr: { en: "Oh, prices here are fixed! I'll give you a free gift instead!", ja: "あら、ここは定価制なんですよ。代わりにプレゼントを差し上げますね！", zh: "哎呀，这里都是实价哦。不过送您个小礼物！", es: "¡Ay, aquí los precios son fijos! ¡Pero le regalo algo!", fr: "Ah, ici les prix sont fixes. Mais je vous offre un petit cadeau !" },
+        tip: "남대문·동대문 시장에서는 흥정이 통해요. 하지만 백화점이나 올리브영은 정찰제라 깎기가 어려워요. 시장에서 웃으면서 한번 시도해 보세요!",
+        tipFr: "Au marché de Namdaemun ou de Dongdaemun, on peut négocier. Mais dans les grands magasins ou chez Olive Young, les prix sont fixes. Au marché, essayez une fois, avec le sourire !"
+      },
+      {
+        id: "shop_6",
+        image: "images/scene-shop-fitting.jpg",
+        speakerQ: 'Amélie (France)',
+        speakerA: '세아 (Staff)',
+        ko: "이거 입어 봐도 돼요?",
+        pron: "[이거 이버 봐도 돼요]",
+        rom: "Igeo ibeo bwado dwaeyo?",
+        tr: { en: "Can I try this on?", ja: "これ、試着してもいいですか？", zh: "这个可以试穿吗？", es: "¿Puedo probármelo?", fr: "Je peux l'essayer ?" },
+        replyKo: "네, 저쪽 탈의실에서 하시면 돼요.",
+        replyRom: "[네, 저쪽 타릐시레서 하시면 돼요]",
+        replyTr: { en: "Yes, you can use the fitting room over there.", ja: "はい、あちらの試着室でどうぞ。", zh: "可以，那边试衣间就行。", es: "Sí, puede usar el probador de allí.", fr: "Oui, la cabine d'essayage est là-bas." },
+        tip: "한국 옷가게는 대부분 시착이 자유로워요. '탈의실'은 fitting room이라는 뜻! '입어 봐도 돼요?'는 옷뿐 아니라 신발에도 쓸 수 있어요.",
+        tipFr: "En Corée, l'essayage est le plus souvent libre. « 탈의실 » veut dire cabine d'essayage ! Et « 입어 봐도 돼요? » marche aussi pour des chaussures."
+      },
+      {
+        id: "shop_7",
+        image: "images/scene-shop-cosmetics.jpg",
+        speakerQ: 'Giulia (Italy)',
+        speakerA: '라온 (Staff)',
+        ko: "이 화장품, 제 피부에 맞을까요?",
+        pron: "[이 화장품 제 피부에 마즐까요]",
+        rom: "I hwajangpum, je pibu-e majeulkka yo?",
+        tr: { en: "Will this skincare suit my skin?", ja: "この化粧品、私の肌に合いますか？", zh: "这个化妆品适合我的皮肤吗？", es: "¿Este producto irá bien con mi piel?", fr: "Ce produit, il conviendrait à ma peau ?" },
+        replyKo: "건성 피부시면 이게 훨씬 좋아요!",
+        replyRom: "[건성 피부시면 이게 훨씬 조아요]",
+        replyTr: { en: "If you have dry skin, this one is much better!", ja: "乾燥肌なら、こちらのほうがずっといいですよ！", zh: "如果是干性皮肤，这个好得多！", es: "Si tiene piel seca, ¡esta es mucho mejor!", fr: "Si vous avez la peau sèche, celui-ci est bien mieux !" },
+        tip: "올리브영 직원에게 '제 피부 타입에 맞는 거 추천해 주세요'라고 하면 샘플도 챙겨 줘요. '건성'은 dry, '지성'은 oily 피부라는 뜻이에요.",
+        tipFr: "Dites à un vendeur d'Olive Young « 제 피부 타입에 맞는 거 추천해 주세요 » (recommandez-moi ce qui convient à mon type de peau) : souvent, il ajoute des échantillons. « 건성 » = peau sèche, « 지성 » = peau grasse."
+      },
+      {
+        id: "shop_8",
+        image: "images/scene-shop-card.jpg",
+        speakerQ: 'Paula (Spain)',
+        speakerA: '보민 (Staff)',
+        ko: "해외 카드도 되나요?",
+        pron: "[해외 카드도 되나요]",
+        rom: "Haeoe kadeu-do doenayo?",
+        tr: { en: "Do you take foreign cards?", ja: "海外のカードも使えますか？", zh: "外国卡可以刷吗？", es: "¿Aceptan tarjetas extranjeras?", fr: "Vous acceptez les cartes étrangères ?" },
+        replyKo: "네, 해외 카드도 문제없어요!",
+        replyRom: "[네, 해외 카드도 문제오버써요]",
+        replyTr: { en: "Yes, foreign cards are no problem at all!", ja: "はい、海外のカードも全く問題ありません！", zh: "可以，外国卡完全没问题！", es: "Sí, ¡las tarjetas extranjeras no son problema!", fr: "Oui, les cartes étrangères passent sans problème !" },
+        tip: "작은 가게는 현금만 받는 곳도 있어요. 카드가 안 되면 '현금만 되나요?'라고 확인해 보세요. '되나요?'는 쓸 수 있냐고 물을 때 가장 편한 말이에요.",
+        tipFr: "Certains petits commerces n'acceptent que l'argent liquide. Si la carte ne passe pas, vérifiez avec « 현금만 되나요? » (seulement en espèces ?). Et « 되나요? » est la formule la plus pratique pour demander si quelque chose est possible."
+      },
+      {
+        id: "shop_9",
+        image: "images/scene-shop-giftwrap.jpg",
+        speakerQ: 'Nina (Switzerland)',
+        speakerA: '다인 (Staff)',
+        ko: "선물용인데 예쁘게 포장해 주세요.",
+        pron: "[선물용인데 예쁘게 포장해 주세요]",
+        rom: "Seonmuryong-inde yeppeuge pojanghae juseyo.",
+        tr: { en: "It's a gift, so please wrap it nicely.", ja: "贈り物なので、きれいに包んでください。", zh: "这是送人的，请包得漂亮些。", es: "Es un regalo, ¿me lo envuelve bonito?", fr: "C'est pour offrir, pouvez-vous l'emballer joliment ?" },
+        replyKo: "네, 리본까지 달아 드릴게요!",
+        replyRom: "[네, 리보끄까지 다라 드릴께요]",
+        replyTr: { en: "Sure, I'll add a ribbon too!", ja: "はい、リボンも付けますね！", zh: "好的，我给您系上丝带！", es: "¡Claro, le pongo un lazo también!", fr: "Bien sûr, avec un ruban en plus !" },
+        tip: "'포장'은 wrapping이에요. 화장품·면세점 매장은 무료 포장 서비스가 많아요. '선물용이에요'라고 먼저 말하면 알아서 예쁘게 싸 줘요.",
+        tipFr: "« 포장 » veut dire emballage. Les boutiques de cosmétiques et les duty-free emballent souvent gratuitement. Dites d'abord « 선물용이에요 » (c'est pour offrir) et on vous fera un joli paquet."
+      },
+      {
+        id: "shop_10",
+        image: "images/scene-shop-sale.jpg",
+        speakerQ: 'Alice (Belgium)',
+        speakerA: '소민 (Staff)',
+        ko: "이거 세일 언제까지예요?",
+        pron: "[이거 세일 언제까지예요]",
+        rom: "Igeo seil eonjekkaji-yeyo?",
+        tr: { en: "How long is this on sale?", ja: "このセールはいつまでですか？", zh: "这个打折到什么时候？", es: "¿Hasta cuándo está en oferta?", fr: "Les soldes, c'est jusqu'à quand ?" },
+        replyKo: "이번 주 일요일까지예요!",
+        replyRom: "[이번 주 일요일까지예요]",
+        replyTr: { en: "Until this Sunday!", ja: "今週の日曜日までです！", zh: "到本周日为止！", es: "¡Hasta este domingo!", fr: "Jusqu'à dimanche !" },
+        tip: "한국은 '세일'이라는 말을 그대로 써요. '할인'도 같은 뜻! '언제까지예요?'는 마감을 물을 때 어디서나 통하는 표현이에요.",
+        tipFr: "En Corée, on utilise tel quel le mot « 세일 ». « 할인 » veut dire la même chose ! Et « 언제까지예요? » (jusqu'à quand ?) sert partout pour demander une date limite."
+      }
+    ]
+  },
+  {
+    id: 'accommodation',
+    name: { en: '🏠 Accommodation', ja: '🏠 宿泊', zh: '🏠 住宿', es: '🏠 Alojamiento', fr: "🏠 Hébergement" },
+    image: 'images/scene-accommodation.jpg',
+    speakerQ: 'Nora (Denmark)',
+    speakerA: '해린 (Host)',
+    phrases: [
+      {
+        id: 'acc_1',
+        speakerQ: 'Nora (Denmark)',
+        image: 'images/scene-accommodation.jpg',
+        qSide: 'right',
+        speakerA: '해린 (Host)',
+        ko: '체크인 전에 짐 맡길 수 있어요?',
+        pron: '[체크인 전에 짐 마낄 수 이써요]',
+        rom: 'Chekeuin jeone jim matgil su isseoyo?',
+        tr: { en: 'Can I leave my luggage before check-in?', ja: 'チェックイン前に荷物を預けられますか？', zh: '入住前可以寄存行李吗？', es: '¿Puedo dejar mi equipaje antes del check-in?', fr: "Je peux laisser mes bagages avant l'arrivée ?" },
+        replyKo: '네, 물론이죠! 여기 두시면 돼요.',
+        replyRom: '[네, 물론이죠! 여기 두시면 돼요]',
+        replyTr: { en: 'Yes, of course! Just leave it right here.', ja: 'はい、もちろんです！こちらにどうぞ。', zh: '当然可以！放这里就行。', es: '¡Sí, claro! Déjelo aquí mismo.', fr: "Oui, bien sûr ! Laissez-les ici." },
+        tip: '일찍 도착했을 때 빈손으로 편하게 여행하기 위해 꼭 알아둬야 할 문장!',
+        tipFr: "La phrase indispensable quand on arrive tôt, pour voyager les mains libres !"
+      },
+      {
+        id: 'acc_2',
+        speakerQ: 'Zeynep (Türkiye)',
+        speakerA: '채아 (Host)',
+        image: 'images/scene-wifi.jpg',
+        ko: '와이파이 비밀번호가 뭐예요?',
+        pron: '[와이파이 비밀번호가 뭐예요]',
+        rom: 'Waipai bimilbeonhoga mwoyeyo?',
+        tr: { en: 'What is the Wi-Fi password?', ja: 'Wi-Fiのパスワードは何ですか？', zh: 'Wi-Fi密码是多少？', es: '¿Cuál es la contraseña del Wi-Fi?', fr: "Quel est le mot de passe du Wi-Fi ?" },
+        replyKo: '벽에 적혀 있어요. 필요하시면 알려드릴게요!',
+        replyRom: '[벼게 저켜 이써요. 피료하시면 알려드릴께요]',
+        replyTr: { en: "It's written on the wall. Let me know if you need it!", ja: '壁に書いてありますよ。必要なら教えますね！', zh: '写在墙上了，需要的话我告诉您！', es: 'Está escrito en la pared. ¡Avíseme si lo necesita!', fr: "Il est écrit au mur. Dites-moi si vous en avez besoin !" },
+        tip: '카페에서도 똑같이 쓸 수 있어요: "혹시 와이파이 비번이 뭐예요?"',
+        tipFr: "On peut la réutiliser telle quelle dans un café : « 혹시 와이파이 비번이 뭐예요? » (le mot de passe Wi-Fi, par hasard ?)."
+      },
+      {
+        id: "acc_3",
+        image: "images/scene-checkout-late.jpg",
+        speakerQ: 'Leila (Morocco)',
+        speakerA: '유빈 (Host)',
+        ko: "체크아웃 조금만 늦춰도 돼요?",
+        pron: "[체크아웃 조금만 늦춰도 돼요]",
+        rom: "Chekeuaut jogeumman neutchwodo dwaeyo?",
+        tr: { en: "Could I check out a little later?", ja: "チェックアウトを少し遅らせてもいいですか？", zh: "退房可以稍微晚一点吗？", es: "¿Puedo hacer el check-out un poco más tarde?", fr: "Je peux libérer la chambre un peu plus tard ?" },
+        replyKo: "네, 한 시간까지는 괜찮아요!",
+        replyRom: "[네, 한 시간까지는 괜찮아요]",
+        replyTr: { en: "Yes, up to an hour is fine!", ja: "はい、1時間までなら大丈夫です！", zh: "可以，一小时之内没问题！", es: "Sí, hasta una hora no hay problema.", fr: "Oui, jusqu'à une heure de plus, ça va !" },
+        tip: "'조금만'을 붙이면 부탁이 훨씬 부드러워져요. '늦춰도 될까요?'로 더 공손하게도 말할 수 있어요. 드라마 주인공들이 늘 하는 부탁이죠!",
+        tipFr: "Avec « 조금만 » (juste un peu), la demande devient beaucoup plus douce. « 늦춰도 될까요? » est encore plus poli. C'est la demande que font tous les héros de drama !"
+      },
+      {
+        id: "acc_4",
+        image: "images/scene-hotel-view.jpg",
+        speakerQ: 'Amara (Nigeria)',
+        speakerA: 'Imani (Ghana)',
+        ko: "와… 뷰가 미쳤어요!",
+        pron: "[와 뷰가 미처써요]",
+        rom: "Wa… byu-ga michyeosseoyo!",
+        tr: { en: "Wow… this view is insane!", ja: "わあ…景色がやばい！", zh: "哇……这景色太绝了！", es: "¡Guau… la vista es una locura!", fr: "Waouh… la vue est folle !" },
+        replyKo: "그쵸? 여기서 일출이 진짜 예술이에요.",
+        replyRom: "[그쵸? 여기서 일출이 진짜 예수리에요]",
+        replyTr: { en: "Right? The sunrise from here is real art.", ja: "ですよね？ここからの日の出は本当に芸術です。", zh: "对吧？这里的日出真是艺术。", es: "¿Verdad? El amanecer desde aquí es puro arte.", fr: "N'est-ce pas ? Le lever du soleil d'ici, c'est une vraie œuvre d'art." },
+        tip: "'미쳤어요'는 요즘 '최고예요'라는 뜻의 강한 칭찬이에요. 다만 어르신께는 '정말 멋져요'가 안전해요. '뷰'는 경치, '예술이에요'는 최고라는 감탄!",
+        tipFr: "« 미쳤어요 » (c'est fou) est aujourd'hui un compliment fort, synonyme de « c'est le top ». Avec une personne âgée, préférez « 정말 멋져요 » (c'est vraiment magnifique). « 뷰 » = la vue, et « 예술이에요 » = c'est de l'art !"
+      },
+      {
+        id: "acc_5",
+        image: "images/scene-hotel-towels.jpg",
+        speakerQ: 'Markus (Germany)',
+        speakerA: '나은 (Host)',
+        ko: "수건 하나 더 주실 수 있어요?",
+        pron: "[수건 하나 더 주실 수 이써요]",
+        rom: "Sugeon hana deo jusil su isseoyo?",
+        tr: { en: "Could I get one more towel?", ja: "タオルをもう1枚いただけますか？", zh: "能再给我一条毛巾吗？", es: "¿Me da una toalla más?", fr: "Vous pouvez me donner une serviette de plus ?" },
+        replyKo: "네, 바로 갖다 드릴게요.",
+        replyRom: "[네, 바로 갇따 드릴께요]",
+        replyTr: { en: "Yes, I'll bring it right away.", ja: "はい、すぐお届けします。", zh: "好的，马上给您送过去。", es: "Sí, se la llevo ahora mismo.", fr: "Oui, je vous l'apporte tout de suite." },
+        tip: "'~주실 수 있어요?'는 정중한 부탁 표현이에요. '~주세요'보다 한 단계 더 공손해서 호스트·직원에게 딱이에요.",
+        tipFr: "« ~주실 수 있어요? » est une demande polie. Un cran plus respectueux que « ~주세요 », parfait pour un hôte ou le personnel."
+      },
+      {
+        id: "acc_6",
+        image: "images/scene-hotel-heating.jpg",
+        speakerQ: 'Alba (Spain)',
+        speakerA: '현수 (Manager)',
+        ko: "난방이 안 되는 것 같아요.",
+        pron: "[난방이 안 되는 것 가타요]",
+        rom: "Nanbang-i an doeneun geot gatayo.",
+        tr: { en: "I think the heating isn't working.", ja: "暖房がつかないみたいなんです。", zh: "好像暖气不工作。", es: "Creo que la calefacción no funciona.", fr: "Je crois que le chauffage ne marche pas." },
+        replyKo: "죄송해요, 바로 확인해 드릴게요!",
+        replyRom: "[죄송해요, 바로 확인해 드릴께요]",
+        replyTr: { en: "Sorry about that, I'll check it right away!", ja: "申し訳ありません、すぐ確認します！", zh: "抱歉，我马上检查一下！", es: "¡Lo siento, lo reviso enseguida!", fr: "Désolé, je vérifie tout de suite !" },
+        tip: "문제를 말할 때 '~것 같아요'를 붙이면 훨씬 부드러워요. 겨울 한국 숙소는 온돌(바닥 난방)인 곳도 많으니 '온돌이에요?'라고 물어봐도 좋아요.",
+        tipFr: "Pour signaler un problème, ajouter « ~것 같아요 » (il me semble que) adoucit tout. En hiver, beaucoup de logements coréens ont un chauffage au sol (ondol) : demandez « 온돌이에요? » (c'est un ondol ?)."
+      },
+      {
+        id: "acc_7",
+        image: "images/scene-hotel-breakfast.jpg",
+        speakerQ: 'Martina (Argentina)',
+        speakerA: '슬기 (Host)',
+        ko: "조식은 몇 시부터예요?",
+        pron: "[조시근 몇 시부터예요]",
+        rom: "Josik-eun myeot si-buteo-yeyo?",
+        tr: { en: "What time does breakfast start?", ja: "朝食は何時からですか？", zh: "早餐几点开始？", es: "¿A qué hora empieza el desayuno?", fr: "Le petit-déjeuner, ça commence à quelle heure ?" },
+        replyKo: "7시부터 10시까지예요.",
+        replyRom: "[칠시부터 열시까지예요]",
+        replyTr: { en: "From 7 to 10.", ja: "7時から10時までです。", zh: "从7点到10点。", es: "De 7 a 10.", fr: "De 7 h à 10 h." },
+        tip: "'몇 시부터 몇 시까지'는 시간 범위를 물을 때 꼭 필요한 표현이에요. 한국 숙소 조식은 보통 7~10시 사이예요.",
+        tipFr: "« 몇 시부터 몇 시까지 » (de quelle heure à quelle heure) est indispensable pour demander un horaire. Le petit-déjeuner des logements coréens se sert en général entre 7 h et 10 h."
+      },
+      {
+        id: "acc_8",
+        image: "images/scene-hotel-luggage.jpg",
+        speakerQ: 'Renata (Brazil)',
+        speakerA: '혜원 (Host)',
+        ko: "짐 좀 맡아 주실 수 있어요? 비행기 시간이 밤이에요.",
+        pron: "[짐 좀 마타 주실 수 이써요? 비행기 시가니 바미에요]",
+        rom: "Jim jom mata jusil su isseoyo? Bihaenggi sigan-i bam-ieyo.",
+        tr: { en: "Could you keep my luggage? My flight is at night.", ja: "荷物を預かってもらえますか？飛行機が夜なんです。", zh: "能帮我看下行李吗？我的航班在晚上。", es: "¿Puede guardarme el equipaje? Mi vuelo es de noche.", fr: "Vous pouvez garder mes bagages ? Mon vol est cette nuit." },
+        replyKo: "네, 저녁까지 보관해 드릴게요.",
+        replyRom: "[네, 저녁까지 보과내 드릴께요]",
+        replyTr: { en: "Sure, I'll keep it until the evening.", ja: "はい、夕方までお預かりします。", zh: "可以，我帮您保管到晚上。", es: "Claro, se lo guardo hasta la noche.", fr: "Oui, je vous les garde jusqu'au soir." },
+        tip: "체크아웃 후에도 짐 보관은 무료인 곳이 대부분이에요. '보관'은 storage! 공항 가기 전 마지막 날 꼭 필요한 문장이에요.",
+        tipFr: "Après le check-out, la consigne de bagages est le plus souvent gratuite. « 보관 » = garder. La phrase indispensable du dernier jour, avant de partir à l'aéroport !"
+      },
+      {
+        id: "acc_9",
+        image: "images/scene-hotel-convenience.jpg",
+        speakerQ: 'Oliver (UK)',
+        speakerA: '미소 (Host)',
+        ko: "이 근처에 편의점 있어요?",
+        pron: "[이 근처에 펴니저머 이써요]",
+        rom: "I geuncheo-e pyeonuijeom isseoyo?",
+        tr: { en: "Is there a convenience store near here?", ja: "この近くにコンビニはありますか？", zh: "这附近有便利店吗？", es: "¿Hay una tienda de conveniencia cerca?", fr: "Il y a une supérette près d'ici ?" },
+        replyKo: "나가서 왼쪽으로 30초만 가면 있어요.",
+        replyRom: "[나가서 왼쪽으로 삼십 초만 가면 이써요]",
+        replyTr: { en: "Go out and turn left, it's just 30 seconds away.", ja: "出て左に30秒行けばありますよ。", zh: "出去往左走30秒就到了。", es: "Salga y a la izquierda, está a solo 30 segundos.", fr: "Sortez et tournez à gauche, c'est à 30 secondes." },
+        tip: "한국 편의점은 24시간이 대부분이에요. '편의점'은 꼭 알아 두면 여행이 편해져요. '근처에'는 near here라는 뜻!",
+        tipFr: "Les supérettes coréennes sont ouvertes 24 h/24 pour la plupart. Retenez « 편의점 » (supérette) et le voyage devient plus simple. « 근처에 » = près d'ici !"
+      },
+      {
+        id: "acc_10",
+        image: "images/scene-hotel-room.jpg",
+        speakerQ: 'Daniela (Peru)',
+        speakerA: '다솜 (Host)',
+        ko: "이 방… 사진보다 훨씬 좋아요!",
+        pron: "[이 방 사진보다 훨씬 조아요]",
+        rom: "I bang… sajin-boda hwolssin joayo!",
+        tr: { en: "This room… is way better than the photos!", ja: "この部屋…写真よりずっと素敵です！", zh: "这个房间……比照片好太多了！", es: "Esta habitación… ¡es mucho mejor que en las fotos!", fr: "Cette chambre… est bien mieux que sur les photos !" },
+        replyKo: "그렇게 말씀해 주시니 저도 기분이 좋네요!",
+        replyRom: "[그렇게 말씀해 주시니 저도 기분이 존네요]",
+        replyTr: { en: "Hearing that makes me happy too!", ja: "そう言っていただけると私も嬉しいです！", zh: "您这么说我也很高兴！", es: "¡Que me diga eso me alegra también!", fr: "Ça me fait plaisir de vous entendre dire ça !" },
+        tip: "'훨씬'은 much more라는 뜻! '사진보다 훨씬 예뻐요'처럼 바꿔 쓰면 칭찬이 두 배가 돼요. 호스트에게 이런 한마디는 최고의 선물이에요.",
+        tipFr: "« 훨씬 » signifie beaucoup plus ! Dites par exemple « 사진보다 훨씬 예뻐요 » (c'est bien plus beau que sur les photos) et le compliment double. Une phrase comme celle-ci est le plus beau cadeau pour un hôte."
+      }
+    ]
+  },
+  {
+    id: 'sightseeing',
+    name: { en: '🏯 Sightseeing', ja: '🏯 観光・体験', zh: '🏯 观光体验', es: '🏯 Turismo', fr: "🏯 Visites & tourisme" },
+    image: 'images/scene-sightseeing.jpg',
+    speakerQ: 'Ximena (Mexico)',
+    speakerA: '보라 (Local)',
+    phrases: [
+      {
+        id: 'sight_1',
+        speakerQ: 'Ximena (Mexico)',
+        image: 'images/scene-sightseeing.jpg',
+        qSide: 'right',
+        speakerA: '보라 (Local)',
+        ko: '사진 한 장만 찍어 주실 수 있어요?',
+        pron: '[사진 한 장만 찌거 주실 수 이써요]',
+        rom: 'Sajin han jangman jjigeo jusil su isseoyo?',
+        tr: { en: 'Could you take a photo for us?', ja: '写真を1枚撮っていただけますか？', zh: '能帮我们拍张照吗？', es: '¿Podría tomarnos una foto?', fr: "Vous pouvez nous prendre en photo ?" },
+        replyKo: '그럼요! 하나, 둘, 셋~ 와, 완전 잘 나왔어요!',
+        replyRom: '[그럼요! 하나, 둘, 셋~ 와, 완전 잘 나와써요]',
+        replyTr: { en: 'Of course! One, two, three~ Wow, it came out great!', ja: 'もちろんです！1、2、3〜 わあ、すごく綺麗に撮れました！', zh: '当然！一、二、三~ 哇，拍得太好看了！', es: '¡Claro! Uno, dos, tres~ ¡Guau, salió genial!', fr: "Avec plaisir ! Un, deux, trois~ Waouh, elle est super réussie !" },
+        tip: '한국인들은 사진 구도를 진심으로 잘 잡아줍니다! 찍고 나서 "대박, 감사합니다!" 하면 정말 좋아해요.',
+        tipFr: "Les Coréens soignent vraiment le cadrage ! Après la photo, un « 대박, 감사합니다! » (waouh, merci !) les ravit."
+      },
+      {
+        id: 'sight_2',
+        speakerQ: 'Laura (Colombia)',
+        image: 'images/scene-palace-gate.jpg',
+        speakerA: '재현 (Guide)',
+        ko: '한복 입으면 입장 무료예요?',
+        pron: '[한복 이브면 입장 무료예요]',
+        rom: 'Hanbok ibeumyeon ipjang muryoyeyo?',
+        tr: { en: 'Is admission free if we wear Hanbok?', ja: '韓服を着たら入場無料ですか？', zh: '穿韩服入场免费吗？', es: '¿La entrada es gratis si usamos Hanbok?', fr: "L'entrée est gratuite en hanbok ?" },
+        replyKo: '네, 경복궁은 한복 입으시면 무료예요!',
+        replyRom: '[네, 경복꿍은 한복 이브시면 무료예요]',
+        replyTr: { en: 'Yes, Gyeongbokgung Palace is free in Hanbok!', ja: 'はい、景福宮は韓服を着ていれば無料です！', zh: '是的，穿韩服进景福宫免费！', es: '¡Sí, la entrada al Palacio Gyeongbokgung es gratis con Hanbok!', fr: "Oui, au palais de Gyeongbokgung, l'entrée est gratuite en hanbok !" },
+        tip: '경복궁·창덕궁 등 서울 4대 고궁은 한복 착용 시 무료입장 혜택을 받을 수 있어요.',
+        tipFr: "Aux quatre grands palais de Séoul (Gyeongbokgung, Changdeokgung…), l'entrée est gratuite si vous portez un hanbok."
+      },
+      {
+        id: "sight_3",
+        image: "images/scene-ticket-booth.jpg",
+        speakerQ: 'Michelle (USA)',
+        speakerA: '우진 (Guide)',
+        ko: "입장료가 얼마예요?",
+        pron: "[입장료가 얼마예요]",
+        rom: "Ipjangnyo-ga eolmayeyo?",
+        tr: { en: "How much is admission?", ja: "入場料はいくらですか？", zh: "门票多少钱？", es: "¿Cuánto cuesta la entrada?", fr: "C'est combien, l'entrée ?" },
+        replyKo: "어른 한 분에 3,000원이에요.",
+        replyRom: "[어른 한 부네 삼천 원이에요]",
+        replyTr: { en: "It's 3,000 won per adult.", ja: "大人1人3,000ウォンです。", zh: "成人每位3,000韩元。", es: "Son 3.000 wones por adulto.", fr: "3 000 wons par adulte." },
+        tip: "경복궁 입장료는 어른 3,000원이에요. 한복을 입으면 무료! '얼마예요?'는 시장에서도, 택시에서도 통하는 만능 질문이에요.",
+        tipFr: "L'entrée du palais de Gyeongbokgung coûte 3 000 wons par adulte, et c'est gratuit en hanbok ! « 얼마예요? » (c'est combien ?) marche au marché comme dans un taxi."
+      },
+      {
+        id: "sight_4",
+        image: "images/scene-palace-line.jpg",
+        speakerQ: 'Katie (Ireland)',
+        speakerA: '한별 (Local)',
+        ko: "줄이 이렇게 길어요? 얼마나 기다려야 돼요?",
+        pron: "[주리가 이렇게 기러요? 얼마나 기다려야 돼요]",
+        rom: "Juri ireoke gireoyo? Eolmana gidaryeoya dwaeyo?",
+        tr: { en: "Is the line this long? How long do we have to wait?", ja: "行列こんなに長いの？どのくらい待つんですか？", zh: "队伍这么长？要等多久？", es: "¿La fila es así de larga? ¿Cuánto hay que esperar?", fr: "La file est si longue ? Il faut attendre combien de temps ?" },
+        replyKo: "주말엔 원래 이래요. 30분이면 들어가요!",
+        replyRom: "[주말렌 원래 이래요. 삼십 부니면 드러가요]",
+        replyTr: { en: "It's always like this on weekends. About 30 minutes!", ja: "週末はいつもこんな感じです。30分で入れますよ！", zh: "周末都这样，30分钟就能进去！", es: "Los fines de semana siempre es así. ¡Unos 30 minutos!", fr: "Le week-end, c'est toujours comme ça. En 30 minutes, on entre !" },
+        tip: "궁궐은 오전 9~10시가 가장 한산해요. '얼마나 기다려야 돼요?'는 줄 설 때 어디서나 쓸 수 있는 질문이에요.",
+        tipFr: "Les palais sont les plus calmes entre 9 h et 10 h. « 얼마나 기다려야 돼요? » (combien de temps faut-il attendre ?) sert dans toutes les files."
+      },
+      {
+        id: "sight_5",
+        image: "images/scene-hanbok-rental.jpg",
+        speakerQ: 'Grace (Singapore)',
+        speakerA: '아영 (Local)',
+        ko: "여기서 한복 빌릴 수 있어요?",
+        pron: "[여기서 한복 빌릴 수 이써요]",
+        rom: "Yeogiseo hanbok billil su isseoyo?",
+        tr: { en: "Can I rent a hanbok here?", ja: "ここで韓服を借りられますか？", zh: "这里可以租韩服吗？", es: "¿Puedo alquilar un hanbok aquí?", fr: "On peut louer un hanbok ici ?" },
+        replyKo: "네, 두 시간에 15,000원이에요!",
+        replyRom: "[네, 두 시간에 만오천 원이에요]",
+        replyTr: { en: "Yes, it's 15,000 won for two hours!", ja: "はい、2時間で15,000ウォンです！", zh: "可以，两小时15,000韩元！", es: "¡Sí, 15.000 wones por dos horas!", fr: "Oui, 15 000 wons pour deux heures !" },
+        tip: "궁 근처 한복 대여점은 보통 2시간 단위예요. 한복을 입으면 궁 입장료도 무료라서 이득이에요! '빌리다'는 rent라는 뜻!",
+        tipFr: "Les boutiques de location de hanbok près des palais louent en général par deux heures. En hanbok, l'entrée du palais est gratuite : tout bénéfice ! « 빌리다 » = louer."
+      },
+      {
+        id: "sight_6",
+        image: "images/scene-night-view.jpg",
+        speakerQ: 'Emily (UK)',
+        speakerA: '정원 (Local)',
+        ko: "이 근처에 야경 명소 있어요?",
+        pron: "[이 근처에 야경 명소 이써요]",
+        rom: "I geuncheo-e yagyeong myeongso isseoyo?",
+        tr: { en: "Is there a good night-view spot near here?", ja: "この近くに夜景の名所はありますか？", zh: "这附近有夜景名所吗？", es: "¿Hay algún buen mirador nocturno cerca?", fr: "Il y a un endroit pour voir la ville de nuit près d'ici ?" },
+        replyKo: "남산에 올라가면 서울 야경이 한눈에 보여요!",
+        replyRom: "[남사네 오라가면 서울 야경이 한누네 보여요]",
+        replyTr: { en: "Go up Namsan and you see all of Seoul at night!", ja: "南山に上がればソウルの夜景が一望できます！", zh: "上南山就能一眼看到首尔夜景！", es: "¡Sube a Namsan y verás todo Seúl de noche!", fr: "Montez à Namsan et tout Séoul illuminé s'offre à vous !" },
+        tip: "'명소'는 유명한 장소예요. 요즘은 '야경 맛집'이라고도 해요. 남산 케이블카는 밤 11시까지 운행해요.",
+        tipFr: "« 명소 » veut dire un lieu célèbre. Aujourd'hui on dit aussi « 야경 맛집 » (la bonne adresse pour la vue de nuit). Le téléphérique de Namsan roule jusqu'à 23 h."
+      },
+      {
+        id: "sight_7",
+        image: "images/scene-palace-dusk.jpg",
+        speakerQ: 'Jonas (Sweden)',
+        speakerA: '승우 (Guide)',
+        ko: "해가 지면 여기 닫아요?",
+        pron: "[해가 지면 여기 다다요]",
+        rom: "Hae-ga jimyeon yeogi dadayo?",
+        tr: { en: "Does this place close when the sun goes down?", ja: "日が沈んだらここは閉まりますか？", zh: "太阳落山这里就关门吗？", es: "¿Cierra cuando se pone el sol?", fr: "Ça ferme au coucher du soleil ?" },
+        replyKo: "네, 5시 30분까지예요. 서둘러야 해요!",
+        replyRom: "[네, 다섯 시 삼십 부끄까지예요. 서두러야 해요]",
+        replyTr: { en: "Yes, until 5:30. We should hurry!", ja: "はい、5時30分までです。急ぎましょう！", zh: "对，到5点30分。得抓紧了！", es: "Sí, hasta las 5:30. ¡Tenemos que darnos prisa!", fr: "Oui, jusqu'à 17 h 30. Il faut se dépêcher !" },
+        tip: "겨울 궁궐은 5시~5시 30분에 닫아요. '닫아요?'는 가게·관광지 모두에 쓸 수 있어요. '서둘러야 해요'는 we should hurry!",
+        tipFr: "En hiver, les palais ferment entre 17 h et 17 h 30. « 닫아요? » (ça ferme ?) marche pour les boutiques comme pour les sites touristiques. « 서둘러야 해요 » = il faut se dépêcher !"
+      },
+      {
+        id: "sight_8",
+        image: "images/scene-walk-namsan.jpg",
+        bubbleTop: true,
+        speakerQ: 'Natalie (Canada)',
+        speakerA: '다희 (Local)',
+        ko: "여기서 남산까지 걸어갈 수 있어요?",
+        pron: "[여기서 남산까지 거러갈 수 이써요]",
+        rom: "Yeogiseo Namsan-kkaji georeogal su isseoyo?",
+        tr: { en: "Can I walk to Namsan from here?", ja: "ここから南山まで歩けますか？", zh: "从这里能走到南山吗？", es: "¿Puedo caminar hasta Namsan desde aquí?", fr: "Je peux aller à Namsan à pied d'ici ?" },
+        replyKo: "걸어서 40분쯤 걸려요. 버스가 더 좋아요!",
+        replyRom: "[거러서 사십 분쯤 걸려요. 버스가 더 조아요]",
+        replyTr: { en: "It takes about 40 minutes on foot. The bus is better!", ja: "歩いて40分くらいです。バスのほうがいいですよ！", zh: "走路大约40分钟，坐公交更好！", es: "Son unos 40 minutos a pie. ¡Mejor el autobús!", fr: "Il faut environ 40 minutes à pied. Le bus est mieux !" },
+        tip: "'걸어서'는 on foot! '여기서 걸어서 갈 수 있어요?'는 여행 필수 질문이에요. '~쯤'은 about, '걸려요'는 it takes!",
+        tipFr: "« 걸어서 » = à pied ! « 여기서 걸어서 갈 수 있어요? » (on peut y aller à pied d'ici ?) est une question indispensable en voyage. « ~쯤 » = environ, « 걸려요 » = ça prend du temps !"
+      },
+      {
+        id: "sight_9",
+        image: "images/scene-drama-spot.jpg",
+        speakerQ: 'Hannah (Australia)',
+        speakerA: '은채 (Local)',
+        ko: "여기가… 그 드라마 촬영지죠? 소름 돋아요!",
+        pron: "[여기가 그 드라마 촤영지죠? 소름 도다요]",
+        rom: "Yeogi-ga… geu deurama chwaryeongji-jyo? Soreum dodayo!",
+        tr: { en: "This is… the filming spot from that drama, right? I have goosebumps!", ja: "ここが…あのドラマの撮影地ですよね？鳥肌が立つ！", zh: "这里……就是那部剧的拍摄地吧？起鸡皮疙瘩了！", es: "Este es… el lugar donde grabaron ese drama, ¿verdad? ¡Tengo la piel de gallina!", fr: "Ici… c'est le lieu de tournage de ce drama, non ? J'en ai des frissons !" },
+        replyKo: "네! 바로 여기서 찍었어요. 저도 올 때마다 설레요.",
+        replyRom: "[네! 바로 여기서 찌거써요. 저도 올 때마다 설레요]",
+        replyTr: { en: "Yes! They filmed right here. Even I get excited every time I come.", ja: "はい！まさにここで撮影しました。私も来るたびにときめきます。", zh: "对！就是在这里拍的。我每次来都心动。", es: "¡Sí! Grabaron justo aquí. Yo también me emociono cada vez que vengo.", fr: "Oui ! Ils ont tourné juste ici. Moi aussi, à chaque fois, j'ai le cœur qui bat." },
+        tip: "'소름 돋다'는 goosebumps가 돋는 느낌이에요. 감동에도, 무서움에도 써요. 여기선 감동의 의미! '촬영지'는 filming location이에요.",
+        tipFr: "« 소름 돋다 », c'est le frisson qui donne la chair de poule : on l'emploie pour l'émotion comme pour la peur. Ici, c'est l'émotion ! « 촬영지 » = lieu de tournage."
+      },
+      {
+        id: "sight_10",
+        image: "images/scene-sunset-seoul.jpg",
+        speakerQ: 'Zoey (USA)',
+        speakerA: '예원 (Local)',
+        ko: "다음엔 꼭 다시 오고 싶어요.",
+        pron: "[다으멘 꼭 다시 오고 시퍼요]",
+        rom: "Daeumen kkok dasi ogo sipeoyo.",
+        tr: { en: "Next time, I definitely want to come back.", ja: "次は絶対また来たいです。", zh: "下次我一定要再来。", es: "La próxima vez, sin duda quiero volver.", fr: "La prochaine fois, je veux absolument revenir." },
+        replyKo: "그럼요, 다음엔 제가 진짜 코스로 안내해 드릴게요!",
+        replyRom: "[그럼요, 다으멘 제가 진짜 코스로 안내해 드릴께요]",
+        replyTr: { en: "Of course, next time I'll show you the real local route!", ja: "もちろんです、次は本当のおすすめコースを案内しますね！", zh: "当然，下次我带您走真正的路线！", es: "¡Claro! La próxima vez le muestro la ruta de verdad.", fr: "Bien sûr, la prochaine fois je vous fais découvrir le vrai parcours !" },
+        tip: "'꼭'은 definitely라는 뜻이에요. '다음엔 꼭 같이 가요'처럼 약속할 때도 자주 써요. 여행 끝에 이 한마디면 인연이 이어져요!",
+        tipFr: "« 꼭 » veut dire absolument. On l'emploie aussi pour promettre : « 다음엔 꼭 같이 가요 » (la prochaine fois, on y va ensemble, promis). Une petite phrase comme celle-ci à la fin du voyage, et le lien continue !"
+      }
+    ]
+  }
+];
+
+let state = {
+  lang: 'en',
+  catId: 'drama',
+  phraseId: 'drama_1',
+  search: '',
+  favOnly: false
+};
+
+function getFavs() {
+  const favs = new Set();
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('fav_') && localStorage.getItem(k) === '1') {
+      favs.add(k.slice(4));
+    }
+  }
+  return favs;
+}
+
+function toggleFav(id) {
+  const key = 'fav_' + id;
+  if (localStorage.getItem(key) === '1') {
+    localStorage.removeItem(key);
+  } else {
+    localStorage.setItem(key, '1');
+  }
+  render();
+}
+
+function getAllPhrases() {
+  const out = [];
+  for (const c of CATEGORIES) {
+    for (const p of c.phrases) {
+      out.push({ cat: c, phrase: p });
+    }
+  }
+  return out;
+}
+
+function getFilteredItems() {
+  const favs = getFavs();
+  const q = state.search.trim().toLowerCase();
+  if (q || state.favOnly) {
+    return getAllPhrases().filter(({ phrase }) => {
+      if (state.favOnly && !favs.has(phrase.id)) return false;
+      if (!q) return true;
+      return (
+        phrase.ko.toLowerCase().includes(q) ||
+        phrase.rom.toLowerCase().includes(q) ||
+        phrase.tr[state.lang].toLowerCase().includes(q) ||
+        phrase.tr.en.toLowerCase().includes(q)
+      );
+    });
+  }
+  const cat = CATEGORIES.find(c => c.id === state.catId) || CATEGORIES[0];
+  return cat.phrases.map(p => ({ cat, phrase: p }));
+}
+
+const TRACKS = {
+  drama: { src: "audio/track-drama.mp3", off: {"drama_1_q": [0.0, 2.346], "drama_1_a": [2.846, 4.984], "drama_2_q": [5.484, 8.103], "drama_2_a": [8.603, 12.055], "drama_3_q": [12.555, 15.437], "drama_3_a": [15.937, 18.762], "drama_4_q": [19.262, 20.987], "drama_4_a": [21.487, 23.819], "drama_5_q": [24.319, 26.163], "drama_5_a": [26.663, 27.763], "drama_6_q": [28.263, 31.247], "drama_6_a": [31.747, 33.633], "drama_7_q": [34.133, 36.787], "drama_7_a": [37.287, 40.913], "drama_8_q": [41.413, 43.724], "drama_8_a": [44.224, 48.416], "drama_9_q": [48.916, 51.439], "drama_9_a": [51.939, 55.45], "drama_10_q": [55.95, 60.764], "drama_10_a": [61.264, 63.491]} },
+  transport: { src: "audio/track-transport.mp3", off: {"tr_1_q": [0.0, 1.412], "tr_1_a": [1.912, 3.76], "tr_2_q": [4.26, 5.859], "tr_2_a": [6.359, 8.777], "tr_3_q": [9.277, 10.659], "tr_3_a": [11.159, 13.348], "tr_4_q": [13.848, 15.905], "tr_4_a": [16.405, 19.282], "tr_5_q": [19.782, 22.67], "tr_5_a": [23.17, 26.402], "tr_6_q": [26.902, 28.181], "tr_6_a": [28.681, 29.845], "tr_7_q": [30.345, 32.577], "tr_7_a": [33.077, 33.703], "tr_8_q": [34.203, 37.537], "tr_8_a": [38.037, 40.777], "tr_9_q": [41.277, 43.382], "tr_9_a": [43.882, 46.286], "tr_10_q": [46.786, 49.968], "tr_10_a": [50.468, 53.81]} },
+  meals: { src: "audio/track-meals.mp3", off: {"meal_1_q": [0.0, 1.293], "meal_1_a": [1.793, 3.956], "meal_2_q": [4.456, 5.602], "meal_2_a": [6.102, 7.739], "meal_3_q": [8.239, 9.727], "meal_3_a": [10.227, 12.345], "meal_4_q": [12.845, 16.137], "meal_4_a": [16.637, 20.14], "meal_5_q": [20.64, 24.341], "meal_5_a": [24.841, 27.267], "meal_6_q": [27.767, 29.393], "meal_6_a": [29.893, 31.995], "meal_7_q": [32.495, 35.742], "meal_7_a": [36.242, 39.257], "meal_8_q": [39.757, 41.935], "meal_8_a": [42.435, 43.891], "meal_9_q": [44.391, 46.541], "meal_9_a": [47.041, 48.855], "meal_10_q": [49.355, 51.774], "meal_10_a": [52.274, 54.782]} },
+  shopping: { src: "audio/track-shopping.mp3", off: {"shop_1_q": [0.0, 2.048], "shop_1_a": [2.548, 5.781], "shop_2_q": [6.281, 8.234], "shop_2_a": [8.734, 11.031], "shop_3_q": [11.531, 14.197], "shop_3_a": [14.697, 17.783], "shop_4_q": [18.283, 20.003], "shop_4_a": [20.503, 23.523], "shop_5_q": [24.023, 25.961], "shop_5_a": [26.461, 30.724], "shop_6_q": [31.224, 32.677], "shop_6_a": [33.177, 35.387], "shop_7_q": [35.887, 38.549], "shop_7_a": [39.049, 41.547], "shop_8_q": [42.047, 43.589], "shop_8_a": [44.089, 46.402], "shop_9_q": [46.902, 49.455], "shop_9_a": [49.955, 51.979], "shop_10_q": [52.479, 54.22], "shop_10_a": [54.72, 56.48]} },
+  accommodation: { src: "audio/track-accommodation.mp3", off: {"acc_1_q": [0.0, 2.68], "acc_1_a": [3.18, 5.769], "acc_2_q": [6.269, 8.143], "acc_2_a": [8.643, 11.464], "acc_3_q": [11.964, 14.099], "acc_3_a": [14.599, 16.818], "acc_4_q": [17.318, 19.821], "acc_4_a": [20.321, 23.715], "acc_5_q": [24.215, 26.1], "acc_5_a": [26.6, 28.325], "acc_6_q": [28.825, 30.779], "acc_6_a": [31.279, 33.187], "acc_7_q": [33.687, 35.169], "acc_7_a": [35.669, 37.68], "acc_8_q": [38.18, 42.16], "acc_8_a": [42.66, 44.987], "acc_9_q": [45.487, 47.241], "acc_9_a": [47.741, 50.345], "acc_10_q": [50.845, 53.321], "acc_10_a": [53.821, 56.767]} },
+  sightseeing: { src: "audio/track-sightseeing.mp3", off: {"sight_1_q": [0.0, 2.144], "sight_1_a": [2.644, 8.085], "sight_2_q": [8.585, 10.612], "sight_2_a": [11.112, 14.194], "sight_3_q": [14.694, 16.392], "sight_3_a": [16.892, 18.862], "sight_4_q": [19.362, 22.292], "sight_4_a": [22.792, 25.881], "sight_5_q": [26.381, 28.605], "sight_5_a": [29.105, 31.331], "sight_6_q": [31.831, 33.802], "sight_6_a": [34.302, 37.486], "sight_7_q": [37.986, 40.125], "sight_7_a": [40.625, 44.126], "sight_8_q": [44.626, 47.451], "sight_8_a": [47.951, 51.389], "sight_9_q": [51.889, 55.919], "sight_9_a": [56.419, 60.923], "sight_10_q": [61.423, 63.794], "sight_10_a": [64.294, 68.53]} }
+};
+
+function lineSegment(catId, lineId) {
+  const t = TRACKS[catId];
+  if (!t) return null;
+  const r = t.off[lineId];
+  if (!r) return null;
+  return { src: t.src, start: r[0], end: r[1] };
+}
+
+let playToken = 0;
+
+let currentAudio = null;
+
+function stopCurrentAudio() {
+  if (currentAudio) {
+    try {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    } catch (e) {}
+    currentAudio = null;
+  }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  document.querySelectorAll('.speech-pill').forEach(el => el.classList.remove('speaking'));
+  const wrap = document.querySelector('.scene-img-wrap');
+  if (wrap) wrap.classList.remove('playing');
+}
+
+function playLine(catId, lineId, fallbackText, rate, pillEl, onDone) {
+  stopCurrentAudio();
+  const myToken = ++playToken;
+  if (pillEl) pillEl.classList.add('speaking');
+  const wrap = document.querySelector('.scene-img-wrap');
+  if (wrap) wrap.classList.add('playing');
+
+  let done = false;
+  let timer = null;
+  let audioEl = null;
+
+  const finish = () => {
+    if (done) return;
+    done = true;
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+    if (playToken !== myToken) return;
+    if (pillEl) pillEl.classList.remove('speaking');
+    if (wrap) wrap.classList.remove('playing');
+    if (onDone) onDone();
+  };
+
+  const seg = lineSegment(catId, lineId);
+  if (!seg) { fallbackSpeech(fallbackText, rate, finish); return; }
+
+  try {
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.src = seg.src;
+    audioEl = audio;
+    currentAudio = audio;
+    audio.onerror = () => {
+      if (currentAudio === audio) currentAudio = null;
+      fallbackSpeech(fallbackText, rate, finish);
+    };
+    let seekChecked = false;
+    audio.addEventListener('playing', () => {
+      if (seekChecked) return;
+      seekChecked = true;
+      if (audio.currentTime < seg.start - 0.75) {
+        try { audio.currentTime = seg.start; } catch (e) {}
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (audio.currentTime >= seg.end - 0.06) { try { audio.pause(); } catch (e) {} finish(); }
+    });
+    audio.addEventListener('loadedmetadata', () => {
+      if (playToken !== myToken) { try { audio.pause(); } catch (e) {} return; }
+      try { audio.currentTime = seg.start; } catch (e) {}
+      audio.playbackRate = rate;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (currentAudio === audio) currentAudio = null;
+          fallbackSpeech(fallbackText, rate, finish);
+        });
+      }
+      timer = setTimeout(() => { try { audio.pause(); } catch (e) {} finish(); },
+        Math.max(600, ((seg.end - seg.start) / rate) * 1000 + 500));
+    }, { once: true });
+    audio.load();
+  } catch (e) {
+    fallbackSpeech(fallbackText, rate, finish);
+  }
+}
+
+function fallbackSpeech(text, rate, finish) {
+  if ('speechSynthesis' in window) {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = rate;
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.speak(u);
+      return;
+    } catch (e) {}
+  }
+  setTimeout(finish, 1200);
+}
+
+function render() {
+  const favs = getFavs();
+  document.getElementById('favCount').textContent = favs.size;
+  document.getElementById('favFilterBtn').classList.toggle('active', state.favOnly);
+
+  // Lang pills
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === state.lang);
+  });
+
+  // Categories
+  const strip = document.getElementById('catStrip');
+  const prevScroll = strip.scrollLeft;
+  strip.innerHTML = '';
+  for (const c of CATEGORIES) {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (c.id === state.catId && !state.favOnly && !state.search ? ' active' : '');
+    btn.innerHTML = `<span>${c.name[state.lang]}</span>${c.isNew ? '<span class="tag-new">NEW</span>' : ''}`;
+    btn.onclick = () => {
+      state.catId = c.id;
+      state.favOnly = false;
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      state.phraseId = c.phrases[0].id;
+      render();
+    };
+    strip.appendChild(btn);
+  }
+  strip.scrollLeft = prevScroll;
+  if (typeof updateCatNavButtons === 'function') updateCatNavButtons();
+
+  const items = getFilteredItems();
+  let current = items.find(it => it.phrase.id === state.phraseId);
+  if (!current && items.length > 0) {
+    current = items[0];
+    state.phraseId = current.phrase.id;
+  }
+  if (!current) {
+    const firstCat = CATEGORIES[0];
+    current = { cat: firstCat, phrase: firstCat.phrases[0] };
+  }
+
+  const { cat, phrase } = current;
+  const targetImg = phrase.image || cat.image;
+  const sceneImg = document.getElementById('sceneImg');
+  if (!sceneImg.getAttribute('src') || !sceneImg.getAttribute('src').endsWith(targetImg)) {
+    sceneImg.style.opacity = '0.35';
+    sceneImg.src = targetImg;
+    sceneImg.onload = () => { sceneImg.style.opacity = '1'; };
+    setTimeout(() => { sceneImg.style.opacity = '1'; }, 180);
+  }
+  const qEl = document.getElementById('overlayQ');
+  const aEl = document.getElementById('overlayA');
+  qEl.innerHTML = `<span class="eq-bars"><span></span><span></span><span></span></span><span class="pill-text"><span>${phrase.ko}</span><span class="pill-tr">${phrase.tr[state.lang]}</span></span>`;
+  aEl.innerHTML = `<span class="eq-bars"><span></span><span></span><span></span></span><span class="pill-text"><span>${phrase.replyKo}</span><span class="pill-tr">${phrase.replyTr[state.lang]}</span></span>`;
+  qEl.style.animation = 'none'; void qEl.offsetWidth; qEl.style.animation = '';
+  aEl.style.animation = 'none'; void aEl.offsetWidth; aEl.style.animation = '';
+  // Position speech bubbles matching character locations in the scene
+  const wrapEl = document.querySelector('.scene-img-wrap');
+  if (wrapEl) wrapEl.classList.toggle('portrait', cat.id === 'sightseeing' && phrase.id !== 'sight_1');
+  const overlayEl = document.querySelector('.bubble-overlay');
+  if (overlayEl) overlayEl.classList.toggle('pos-top', !!phrase.bubbleTop);
+  qEl.classList.remove('pos-left', 'pos-right');
+  aEl.classList.remove('pos-left', 'pos-right');
+  if (phrase.qSide === 'right') {
+    qEl.classList.add('pos-right');
+    aEl.classList.add('pos-left');
+  } else {
+    qEl.classList.add('pos-left');
+    aEl.classList.add('pos-right');
+  }
+
+  const spQ = phrase.speakerQ || cat.speakerQ;
+  const spA = phrase.speakerA || cat.speakerA;
+  document.getElementById('sceneSpeakers').textContent = `${spQ} ↔ ${spA}`;
+
+  document.getElementById('cardCat').textContent = cat.name[state.lang];
+  const isSaved = favs.has(phrase.id);
+  const starBtn = document.getElementById('starBtn');
+  starBtn.textContent = isSaved ? '★ Saved' : '☆ Save';
+  starBtn.classList.toggle('saved', isSaved);
+  starBtn.onclick = () => toggleFav(phrase.id);
+
+  document.getElementById('cardMeaning').textContent = phrase.tr[state.lang];
+  document.getElementById('cardKo').textContent = phrase.ko;
+  document.getElementById('cardPron').textContent = phrase.pron;
+  document.getElementById('cardRom').textContent = phrase.rom;
+
+  document.getElementById('replyWho').textContent = spA;
+  document.getElementById('replyTr').textContent = phrase.replyTr[state.lang];
+  document.getElementById('replyKo').textContent = phrase.replyKo;
+  document.getElementById('replySub').textContent = phrase.replyRom;
+
+  const tipText = (state.lang === 'fr' && phrase.tipFr) ? phrase.tipFr : phrase.tip;
+  const tipLabel = state.lang === 'fr' ? '💡 Astuce K-Nuance' : '💡 K-Nuance Tip';
+  document.getElementById('dramaTip').innerHTML = `<strong>${tipLabel}</strong> ${tipText}`;
+
+  // Buttons
+  qEl.onclick = () => playLine(cat.id, `${phrase.id}_q`, phrase.ko, 1.0, qEl);
+  aEl.onclick = () => playLine(cat.id, `${phrase.id}_a`, phrase.replyKo, 1.0, aEl);
+  document.getElementById('btnPlayAll').onclick = () => {
+    playLine(cat.id, `${phrase.id}_q`, phrase.ko, 1.0, qEl, () => {
+      playLine(cat.id, `${phrase.id}_a`, phrase.replyKo, 1.0, aEl);
+    });
+  };
+  document.getElementById('btnPlayLine').onclick = () => playLine(cat.id, `${phrase.id}_q`, phrase.ko, 1.0, qEl);
+  document.getElementById('btnPlaySlow').onclick = () => playLine(cat.id, `${phrase.id}_q`, phrase.ko, 0.72, qEl);
+
+  // List
+  const grid = document.getElementById('phraseGrid');
+  grid.innerHTML = '';
+  document.getElementById('listTitle').textContent = state.favOnly
+    ? '⭐ Saved phrases'
+    : (state.search ? '🔍 Search results' : `${cat.name[state.lang]}`);
+  document.getElementById('listCount').textContent = `${items.length}`;
+
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No matching phrases yet. Try another word or tap ☆ Save!</div>';
+    return;
+  }
+
+  for (const it of items) {
+    const p = it.phrase;
+    const btn = document.createElement('button');
+    btn.className = 'phrase-item' + (p.id === phrase.id ? ' active' : '');
+    btn.innerHTML = `
+      <div class="phrase-item-top">
+        <span class="phrase-ko">${p.ko}</span>
+        <span>${favs.has(p.id) ? '⭐' : ''}</span>
+      </div>
+      <span class="phrase-tr">${p.tr[state.lang]}</span>
+    `;
+    btn.onclick = () => {
+      state.phraseId = p.id;
+      render();
+      playLine(it.cat.id, `${p.id}_q`, p.ko, 1.0, document.getElementById('overlayQ'));
+    };
+    grid.appendChild(btn);
+  }
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.lang = btn.dataset.lang;
+    render();
+  };
+});
+
+document.getElementById('searchInput').oninput = (e) => {
+  state.search = e.target.value;
+  render();
+};
+
+document.getElementById('favFilterBtn').onclick = () => {
+  state.favOnly = !state.favOnly;
+  render();
+};
+
+function updateCatNavButtons() {
+  const strip = document.getElementById('catStrip');
+  const prevBtn = document.getElementById('catPrevBtn');
+  const nextBtn = document.getElementById('catNextBtn');
+  if (!strip || !prevBtn || !nextBtn) return;
+  const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+  prevBtn.disabled = strip.scrollLeft <= 2;
+  nextBtn.disabled = strip.scrollLeft >= maxScroll - 2;
+}
+
+(function initCatScrollControls() {
+  const strip = document.getElementById('catStrip');
+  const prevBtn = document.getElementById('catPrevBtn');
+  const nextBtn = document.getElementById('catNextBtn');
+  if (!strip || !prevBtn || !nextBtn) return;
+  prevBtn.onclick = () => strip.scrollBy({ left: -220, behavior: 'smooth' });
+  nextBtn.onclick = () => strip.scrollBy({ left: 220, behavior: 'smooth' });
+  strip.addEventListener('scroll', updateCatNavButtons, { passive: true });
+  strip.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+  strip.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+  window.addEventListener('resize', updateCatNavButtons);
+})();
+
+render();
+</script>
+</body>
+</html>
